@@ -354,8 +354,34 @@ Column meanings:
 ```{r}
 #| label: p2-b
 #| echo: false
-# Your code here.
+events <- events |>
+   mutate(
+      time = ymd_hms(ts),
+      pacific_time = with_tz(time, "America/Los_Angeles")
+   )
+
+events |>
+  count(
+      day = wday(pacific_time, label = TRUE), 
+      hour = hour(pacific_time)
+   ) |>
+  ggplot(aes(x = hour, y = day, fill = n)) +
+  geom_tile()
 ```
+
+<!--
+3. My event log starts March 13, 2021, at 7:43:14 AM PST (2021-03-13 07:43:14 PST) and ends October 1, 2026, at 3:46:42 PM PDT (2026-10-01 15:46:42 PDT). The duration is about 5 and a half years.
+
+4. Remark: The heatmap counts playback events, not total listening time. A song played for 5 seconds and one played for 5 minutes each count as one event.
+
+Most active hours: Approximately 10AM - 3PM, especially around noon and 1PM.
+
+Most active days: Monday and Thursday appear to have particularly high activity around midday.
+
+Least active hours: Midnight-3AM, which makes sense if I'm usually sleeping.
+
+Overall pattern: My listening activity is concentrated during the daytime, with relatively little activity overnight. Also, since I've lived in two different timezones in the past 5 years, the 12-3am window reflects how in the East Coast, I get up 3 hours earlier (so 3am becomes 6am) and it makes sense that my activity would pick up on early activity (like between 3am to 6am when it feels like I should still be sleeping).
+-->
 
 ## B. When Did It Happen?: Code {.scrollable}
 
