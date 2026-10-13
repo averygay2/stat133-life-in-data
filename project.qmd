@@ -128,6 +128,7 @@ searches |>
    gt()
 
 ```
+
 <!--
 Splitting the Rosling title doesn't work because it splits it as:  
 artist: Hans Rosling's 200 Countries, 200 Years, 4 Minutes  
@@ -148,8 +149,32 @@ which doesn't make sense because it isn't an artist-and-song title.
 ```{r}
 #| label: p1-d
 #| echo: false
-# Your code here.
+# watches$time
+
+watches <- watches |>
+   mutate(
+      time = ymd_hms(time),
+      pacific_time = with_tz(time, "America/Los_Angeles")
+   )
+
+watches |>
+   mutate(
+      recorded_time = format(pacific_time, "%H:%M:%S"), 
+      what_we_did = c(
+         "13:15:31",
+         "13:09:25",
+         "13:02:34",
+         "12:50:17"
+      )
+   ) |>
+   select(title, recorded_time, what_we_did) |>
+   gt()
 ```
+
+<!--
+YouTube records when the video itself starts playing, rather than when the page opens, an ad begins, or the video ends. (Ex: *Texas Sun* was opened at 13:15:08, but the video started at 13:15:31, which matches the recorded timestamp.)  
+**Observation**: YouTube did not record the first viewing of *Texas Sun* at 12:56:12, even thought the video played to the end.
+-->
 
 ## D. Check the Times: Code {.scrollable}
 
