@@ -73,7 +73,8 @@ playlists <- read_csv("data-staff/YouTube and YouTube Music/playlists/playlists.
 stat133 <- read_csv("data-staff/YouTube and YouTube Music/playlists/stat133-videos.csv")
 subscriptions <- read_csv("data-staff/YouTube and YouTube Music/subscriptions/subscriptions.csv")
 
-head(watches)
+head(watches) |>
+   gt()
 # head(searches)
 # head(playlists)
 # head(stat133)
@@ -202,7 +203,8 @@ subscriptions_and_watches <- left_join(subscriptions, watches, by = join_by(
    ))
 
 saved_not_watched |>
-   select(`Video ID`) |>
+   mutate(title = "But what is the Central Limit Theorem?") |>
+   select(title) |>
    gt()
 
 watched_not_saved |> 
@@ -216,9 +218,10 @@ subscriptions_and_watches |>
 ```
 
 <!--
-Watched but never saved: Central Limit Theorem video
+Saved but never watched: Central Limit Theorem video
+Remark: Used the title taken from the *What We Did* tab instead of displaying the video id for visual purposes.
 
-Saved but never watched: Nina Simone's Sinnerman
+Watched but never saved: Nina Simone's Sinnerman
 
 The join didn't find the Khruangbin video because the video was listed under the channel Dead Oceans, not Khruangbin. Even though Khruangbin was one of the artists, the channel names don't match.
 
@@ -236,7 +239,30 @@ The join didn't find the Khruangbin video because the video was listed under the
 
 ## F. Compare to the Record
 
-[Your list of actions that left no trace here.]
+**Actions that left no trace:**
+
+- Opening the 3Blue1Brown channel page
+- Clicking on the Rosling video when the page stalled
+- The advertisements before and after videos
+- Liking *Tú sí sabes quererme*
+- Pausing *Sinnerman* and *Texas Sun*
+- The silent preview of the Central Limit Theorem video
+- Opening the stat133 playlist
+- The first viewing of *Texas Sun*
+- Skipping the St. Jude ad
+- The videos playing to the end
+
+<!-- 
+1. I originally predicted 6 watch-history records, but there were only 4. I correctly predicted the 4 searches, the 4 videos in the stat133 playlist, and the 2 subscriptions.
+
+I was most surprised that the first viewing of Texas Sun wasn't recorded, even thought the video played all the way through. Only the second viewing appeared in the watch history, even though it was paused after about a minute.
+
+2. YouTube's watch history records certain video playback events, with the video's title, URL, channel, and the time the video started playing. It doesn't record every time a video is opened or every time it is played.
+
+It also doesn't record actions like pausing, liking, or watching advertisements in the watch-history file. The history is not a complete record of everything someone does on YouTube.
+
+3. This means that the number of events in an app's data export doesn't necessarily equal the number of times someone actually did something. Some actions might not be recorded, and repeated actions might only appear once. When analyzing my own data in Part 2, I need to understand wht counts as an event before making conclusions about my behavior.
+-->
 
 # Part 2: Your App, Your Data
 

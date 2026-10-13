@@ -260,89 +260,24 @@ Code slides are marked {.scrollable} so long code still fits. For data frame out
 [3] "playlists/playlists.csv"         "playlists/stat133-videos.csv"   
 [5] "subscriptions/subscriptions.csv"</code></pre>
 </div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   header
-1 YouTube
-2 YouTube
-3 YouTube
-4 YouTube
-                                                                                title
-1                      Watched Khruangbin &amp; Leon Bridges - Texas Sun (Official Video)
-2                                             Watched Nina Simone - Sinnerman (Audio)
-3       Watched Natalia Lafourcade - Tú sí sabes quererme (en manos de Los Macorinos)
-4 Watched Hans Rosling's 200 Countries, 200 Years, 4 Minutes - The Joy of Stats - BBC
-                                     titleUrl
-1 https://www.youtube.com/watch?v=Whe7MURlKLw
-2 https://www.youtube.com/watch?v=4IACZdwwJI4
-3 https://www.youtube.com/watch?v=ABLT6hdgEek
-4 https://www.youtube.com/watch?v=jbkSRLYSojo
-                                                                  subtitles
-1     Dead Oceans, https://www.youtube.com/channel/UCNa3uC5LqiRHOnv5b4MZ36g
-2  NinaSimoneVEVO, https://www.youtube.com/channel/UCFnB3WIiT8lFbxmrFbcJkVA
-3 NLaFourcadeVEVO, https://www.youtube.com/channel/UCxRULEz6kS0PMxCzOY25GhQ
-4             BBC, https://www.youtube.com/channel/UCCj956IF62FbT7Gouszaj9w
-                      time products      activityControls
-1 2026-10-10T20:15:31.660Z  YouTube YouTube watch history
-2 2026-10-10T20:09:25.070Z  YouTube YouTube watch history
-3 2026-10-10T20:02:34.776Z  YouTube YouTube watch history
-4 2026-10-10T19:50:17.108Z  YouTube YouTube watch history</code></pre>
-</div>
-</div>
-<!--
-**One row represents...**
-
-- watches: one recorded video watched
-- searches: one YouTube search
-- playlists: one created playlist
-- stat133: one video saved to the stat133 playlist
-- subscriptions: one subscribed channel
-
-
-subtitles, products, and activityControls are lists.  
-The subtitles column holds the channel information. Each element holds the channel's name and url.
-
-
-JSON can hold more complicated structures than CSV. Since watches contains nested lists, JSON can preserve that structure, while CSV would require flattening the data or storing it in a more confusing way.
--->
-</section>
-<section id="b.-import-code" class="slide level2 scrollable">
-<h2>B. Import: Code</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a><span class="fu">list.files</span>(<span class="st">"data-staff/YouTube and YouTube Music/"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-2"><a href="" aria-label="2"></a>watches <span class="ot">&lt;-</span> <span class="fu">fromJSON</span>(<span class="st">"data-staff/YouTube and YouTube Music/history/watch-history.json"</span>)</span>
-<span id="cb3-3"><a href="" aria-label="3"></a>searches <span class="ot">&lt;-</span> <span class="fu">fromJSON</span>(<span class="st">"data-staff/YouTube and YouTube Music/history/search-history.json"</span>)</span>
-<span id="cb3-4"><a href="" aria-label="4"></a>playlists <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-staff/YouTube and YouTube Music/playlists/playlists.csv"</span>)</span>
-<span id="cb3-5"><a href="" aria-label="5"></a>stat133 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-staff/YouTube and YouTube Music/playlists/stat133-videos.csv"</span>)</span>
-<span id="cb3-6"><a href="" aria-label="6"></a>subscriptions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-staff/YouTube and YouTube Music/subscriptions/subscriptions.csv"</span>)</span>
-<span id="cb3-7"><a href="" aria-label="7"></a></span>
-<span id="cb3-8"><a href="" aria-label="8"></a><span class="fu">head</span>(watches)</span>
-<span id="cb3-9"><a href="" aria-label="9"></a><span class="co"># head(searches)</span></span>
-<span id="cb3-10"><a href="" aria-label="10"></a><span class="co"># head(playlists)</span></span>
-<span id="cb3-11"><a href="" aria-label="11"></a><span class="co"># head(stat133)</span></span>
-<span id="cb3-12"><a href="" aria-label="12"></a><span class="co"># head(subscriptions)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="c.-clean" class="slide level2">
-<h2>C. Clean</h2>
-<div class="cell">
 <div class="cell-output-display">
-<div id="jsqwkaunct" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jsqwkaunct table {
+<div id="zzirvvvemn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#zzirvvvemn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jsqwkaunct thead, #jsqwkaunct tbody, #jsqwkaunct tfoot, #jsqwkaunct tr, #jsqwkaunct td, #jsqwkaunct th {
+#zzirvvvemn thead, #zzirvvvemn tbody, #zzirvvvemn tfoot, #zzirvvvemn tr, #zzirvvvemn td, #zzirvvvemn th {
   border-style: none;
 }
 
-#jsqwkaunct p {
+#zzirvvvemn p {
   margin: 0;
   padding: 0;
 }
 
-#jsqwkaunct .gt_table {
+#zzirvvvemn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -368,12 +303,12 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-left-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_caption {
+#zzirvvvemn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jsqwkaunct .gt_title {
+#zzirvvvemn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -385,7 +320,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-bottom-width: 0;
 }
 
-#jsqwkaunct .gt_subtitle {
+#zzirvvvemn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -397,7 +332,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-top-width: 0;
 }
 
-#jsqwkaunct .gt_heading {
+#zzirvvvemn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -409,13 +344,13 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-right-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_bottom_border {
+#zzirvvvemn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_col_headings {
+#zzirvvvemn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -430,7 +365,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-right-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_col_heading {
+#zzirvvvemn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -450,7 +385,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   overflow-x: hidden;
 }
 
-#jsqwkaunct .gt_column_spanner_outer {
+#zzirvvvemn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -462,15 +397,15 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 4px;
 }
 
-#jsqwkaunct .gt_column_spanner_outer:first-child {
+#zzirvvvemn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jsqwkaunct .gt_column_spanner_outer:last-child {
+#zzirvvvemn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jsqwkaunct .gt_column_spanner {
+#zzirvvvemn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -482,11 +417,11 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   width: 100%;
 }
 
-#jsqwkaunct .gt_spanner_row {
+#zzirvvvemn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jsqwkaunct .gt_group_heading {
+#zzirvvvemn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -512,7 +447,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   text-align: left;
 }
 
-#jsqwkaunct .gt_empty_group_heading {
+#zzirvvvemn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -527,15 +462,15 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   vertical-align: middle;
 }
 
-#jsqwkaunct .gt_from_md > :first-child {
+#zzirvvvemn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jsqwkaunct .gt_from_md > :last-child {
+#zzirvvvemn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jsqwkaunct .gt_row {
+#zzirvvvemn .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -554,7 +489,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   overflow-x: hidden;
 }
 
-#jsqwkaunct .gt_stub {
+#zzirvvvemn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -567,7 +502,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#jsqwkaunct .gt_stub_row_group {
+#zzirvvvemn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -581,15 +516,15 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   vertical-align: top;
 }
 
-#jsqwkaunct .gt_row_group_first td {
+#zzirvvvemn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jsqwkaunct .gt_row_group_first th {
+#zzirvvvemn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jsqwkaunct .gt_summary_row {
+#zzirvvvemn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -599,16 +534,16 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#jsqwkaunct .gt_first_summary_row {
+#zzirvvvemn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_first_summary_row.thick {
+#zzirvvvemn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jsqwkaunct .gt_last_summary_row {
+#zzirvvvemn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -618,7 +553,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-bottom-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_grand_summary_row {
+#zzirvvvemn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -628,7 +563,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#jsqwkaunct .gt_first_grand_summary_row {
+#zzirvvvemn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -638,7 +573,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-top-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_last_grand_summary_row_top {
+#zzirvvvemn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -648,11 +583,11 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-bottom-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_striped {
+#zzirvvvemn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jsqwkaunct .gt_table_body {
+#zzirvvvemn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -661,7 +596,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-bottom-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_footnotes {
+#zzirvvvemn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -675,7 +610,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-right-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_footnote {
+#zzirvvvemn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -684,7 +619,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#jsqwkaunct .gt_sourcenotes {
+#zzirvvvemn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -698,7 +633,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-right-color: #D3D3D3;
 }
 
-#jsqwkaunct .gt_sourcenote {
+#zzirvvvemn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -706,72 +641,616 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#jsqwkaunct .gt_left {
+#zzirvvvemn .gt_left {
   text-align: left;
 }
 
-#jsqwkaunct .gt_center {
+#zzirvvvemn .gt_center {
   text-align: center;
 }
 
-#jsqwkaunct .gt_right {
+#zzirvvvemn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jsqwkaunct .gt_font_normal {
+#zzirvvvemn .gt_font_normal {
   font-weight: normal;
 }
 
-#jsqwkaunct .gt_font_bold {
+#zzirvvvemn .gt_font_bold {
   font-weight: bold;
 }
 
-#jsqwkaunct .gt_font_italic {
+#zzirvvvemn .gt_font_italic {
   font-style: italic;
 }
 
-#jsqwkaunct .gt_super {
+#zzirvvvemn .gt_super {
   font-size: 65%;
 }
 
-#jsqwkaunct .gt_footnote_marks {
+#zzirvvvemn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jsqwkaunct .gt_asterisk {
+#zzirvvvemn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jsqwkaunct .gt_indent_1 {
+#zzirvvvemn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jsqwkaunct .gt_indent_2 {
+#zzirvvvemn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jsqwkaunct .gt_indent_3 {
+#zzirvvvemn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jsqwkaunct .gt_indent_4 {
+#zzirvvvemn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jsqwkaunct .gt_indent_5 {
+#zzirvvvemn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jsqwkaunct .katex-display {
+#zzirvvvemn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jsqwkaunct div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#zzirvvvemn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="header" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">header</th>
+<th id="title" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">title</th>
+<th id="titleUrl" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">titleUrl</th>
+<th id="subtitles" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">subtitles</th>
+<th id="time" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">time</th>
+<th id="products" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">products</th>
+<th id="activityControls" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">activityControls</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="header">YouTube</td>
+<td class="gt_row gt_left" headers="title">Watched Khruangbin &amp; Leon Bridges - Texas Sun (Official Video)</td>
+<td class="gt_row gt_left" headers="titleUrl">https://www.youtube.com/watch?v=Whe7MURlKLw</td>
+<td class="gt_row gt_center" headers="subtitles">Dead Oceans, https://www.youtube.com/channel/UCNa3uC5LqiRHOnv5b4MZ36g</td>
+<td class="gt_row gt_left" headers="time">2026-10-10T20:15:31.660Z</td>
+<td class="gt_row gt_center" headers="products">YouTube</td>
+<td class="gt_row gt_center" headers="activityControls">YouTube watch history</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="header">YouTube</td>
+<td class="gt_row gt_left" headers="title">Watched Nina Simone - Sinnerman (Audio)</td>
+<td class="gt_row gt_left" headers="titleUrl">https://www.youtube.com/watch?v=4IACZdwwJI4</td>
+<td class="gt_row gt_center" headers="subtitles">NinaSimoneVEVO, https://www.youtube.com/channel/UCFnB3WIiT8lFbxmrFbcJkVA</td>
+<td class="gt_row gt_left" headers="time">2026-10-10T20:09:25.070Z</td>
+<td class="gt_row gt_center" headers="products">YouTube</td>
+<td class="gt_row gt_center" headers="activityControls">YouTube watch history</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="header">YouTube</td>
+<td class="gt_row gt_left" headers="title">Watched Natalia Lafourcade - Tú sí sabes quererme (en manos de Los Macorinos)</td>
+<td class="gt_row gt_left" headers="titleUrl">https://www.youtube.com/watch?v=ABLT6hdgEek</td>
+<td class="gt_row gt_center" headers="subtitles">NLaFourcadeVEVO, https://www.youtube.com/channel/UCxRULEz6kS0PMxCzOY25GhQ</td>
+<td class="gt_row gt_left" headers="time">2026-10-10T20:02:34.776Z</td>
+<td class="gt_row gt_center" headers="products">YouTube</td>
+<td class="gt_row gt_center" headers="activityControls">YouTube watch history</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="header">YouTube</td>
+<td class="gt_row gt_left" headers="title">Watched Hans Rosling's 200 Countries, 200 Years, 4 Minutes - The Joy of Stats - BBC</td>
+<td class="gt_row gt_left" headers="titleUrl">https://www.youtube.com/watch?v=jbkSRLYSojo</td>
+<td class="gt_row gt_center" headers="subtitles">BBC, https://www.youtube.com/channel/UCCj956IF62FbT7Gouszaj9w</td>
+<td class="gt_row gt_left" headers="time">2026-10-10T19:50:17.108Z</td>
+<td class="gt_row gt_center" headers="products">YouTube</td>
+<td class="gt_row gt_center" headers="activityControls">YouTube watch history</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<!--
+**One row represents...**
+
+- watches: one recorded video watched
+- searches: one YouTube search
+- playlists: one created playlist
+- stat133: one video saved to the stat133 playlist
+- subscriptions: one subscribed channel
+
+
+subtitles, products, and activityControls are lists.  
+The subtitles column holds the channel information. Each element holds the channel's name and url.
+
+
+JSON can hold more complicated structures than CSV. Since watches contains nested lists, JSON can preserve that structure, while CSV would require flattening the data or storing it in a more confusing way.
+-->
+</section>
+<section id="b.-import-code" class="slide level2 scrollable">
+<h2>B. Import: Code</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a><span class="fu">list.files</span>(<span class="st">"data-staff/YouTube and YouTube Music/"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-2"><a href="" aria-label="2"></a>watches <span class="ot">&lt;-</span> <span class="fu">fromJSON</span>(<span class="st">"data-staff/YouTube and YouTube Music/history/watch-history.json"</span>)</span>
+<span id="cb2-3"><a href="" aria-label="3"></a>searches <span class="ot">&lt;-</span> <span class="fu">fromJSON</span>(<span class="st">"data-staff/YouTube and YouTube Music/history/search-history.json"</span>)</span>
+<span id="cb2-4"><a href="" aria-label="4"></a>playlists <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-staff/YouTube and YouTube Music/playlists/playlists.csv"</span>)</span>
+<span id="cb2-5"><a href="" aria-label="5"></a>stat133 <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-staff/YouTube and YouTube Music/playlists/stat133-videos.csv"</span>)</span>
+<span id="cb2-6"><a href="" aria-label="6"></a>subscriptions <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-staff/YouTube and YouTube Music/subscriptions/subscriptions.csv"</span>)</span>
+<span id="cb2-7"><a href="" aria-label="7"></a></span>
+<span id="cb2-8"><a href="" aria-label="8"></a><span class="fu">head</span>(watches) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a href="" aria-label="9"></a>   <span class="fu">gt</span>()</span>
+<span id="cb2-10"><a href="" aria-label="10"></a><span class="co"># head(searches)</span></span>
+<span id="cb2-11"><a href="" aria-label="11"></a><span class="co"># head(playlists)</span></span>
+<span id="cb2-12"><a href="" aria-label="12"></a><span class="co"># head(stat133)</span></span>
+<span id="cb2-13"><a href="" aria-label="13"></a><span class="co"># head(subscriptions)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="c.-clean" class="slide level2">
+<h2>C. Clean</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="pmcadofcwu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pmcadofcwu table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#pmcadofcwu thead, #pmcadofcwu tbody, #pmcadofcwu tfoot, #pmcadofcwu tr, #pmcadofcwu td, #pmcadofcwu th {
+  border-style: none;
+}
+
+#pmcadofcwu p {
+  margin: 0;
+  padding: 0;
+}
+
+#pmcadofcwu .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#pmcadofcwu .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#pmcadofcwu .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#pmcadofcwu .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#pmcadofcwu .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#pmcadofcwu .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#pmcadofcwu .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#pmcadofcwu .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#pmcadofcwu .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#pmcadofcwu .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#pmcadofcwu .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#pmcadofcwu .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#pmcadofcwu .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#pmcadofcwu .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#pmcadofcwu .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pmcadofcwu .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#pmcadofcwu .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#pmcadofcwu .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#pmcadofcwu .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pmcadofcwu .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#pmcadofcwu .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pmcadofcwu .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#pmcadofcwu .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pmcadofcwu .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pmcadofcwu .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pmcadofcwu .gt_left {
+  text-align: left;
+}
+
+#pmcadofcwu .gt_center {
+  text-align: center;
+}
+
+#pmcadofcwu .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#pmcadofcwu .gt_font_normal {
+  font-weight: normal;
+}
+
+#pmcadofcwu .gt_font_bold {
+  font-weight: bold;
+}
+
+#pmcadofcwu .gt_font_italic {
+  font-style: italic;
+}
+
+#pmcadofcwu .gt_super {
+  font-size: 65%;
+}
+
+#pmcadofcwu .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#pmcadofcwu .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#pmcadofcwu .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#pmcadofcwu .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#pmcadofcwu .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#pmcadofcwu .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#pmcadofcwu .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#pmcadofcwu .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#pmcadofcwu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -821,23 +1300,23 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
 </div>
 </div>
 <div class="cell-output-display">
-<div id="maompyketf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#maompyketf table {
+<div id="yeqkmaijjg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yeqkmaijjg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#maompyketf thead, #maompyketf tbody, #maompyketf tfoot, #maompyketf tr, #maompyketf td, #maompyketf th {
+#yeqkmaijjg thead, #yeqkmaijjg tbody, #yeqkmaijjg tfoot, #yeqkmaijjg tr, #yeqkmaijjg td, #yeqkmaijjg th {
   border-style: none;
 }
 
-#maompyketf p {
+#yeqkmaijjg p {
   margin: 0;
   padding: 0;
 }
 
-#maompyketf .gt_table {
+#yeqkmaijjg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -863,12 +1342,12 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-left-color: #D3D3D3;
 }
 
-#maompyketf .gt_caption {
+#yeqkmaijjg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#maompyketf .gt_title {
+#yeqkmaijjg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -880,7 +1359,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-bottom-width: 0;
 }
 
-#maompyketf .gt_subtitle {
+#yeqkmaijjg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -892,7 +1371,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-top-width: 0;
 }
 
-#maompyketf .gt_heading {
+#yeqkmaijjg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -904,13 +1383,13 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-right-color: #D3D3D3;
 }
 
-#maompyketf .gt_bottom_border {
+#yeqkmaijjg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#maompyketf .gt_col_headings {
+#yeqkmaijjg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -925,7 +1404,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-right-color: #D3D3D3;
 }
 
-#maompyketf .gt_col_heading {
+#yeqkmaijjg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -945,7 +1424,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   overflow-x: hidden;
 }
 
-#maompyketf .gt_column_spanner_outer {
+#yeqkmaijjg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -957,15 +1436,15 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 4px;
 }
 
-#maompyketf .gt_column_spanner_outer:first-child {
+#yeqkmaijjg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#maompyketf .gt_column_spanner_outer:last-child {
+#yeqkmaijjg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#maompyketf .gt_column_spanner {
+#yeqkmaijjg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -977,11 +1456,11 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   width: 100%;
 }
 
-#maompyketf .gt_spanner_row {
+#yeqkmaijjg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#maompyketf .gt_group_heading {
+#yeqkmaijjg .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1007,7 +1486,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   text-align: left;
 }
 
-#maompyketf .gt_empty_group_heading {
+#yeqkmaijjg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1022,15 +1501,15 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   vertical-align: middle;
 }
 
-#maompyketf .gt_from_md > :first-child {
+#yeqkmaijjg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#maompyketf .gt_from_md > :last-child {
+#yeqkmaijjg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#maompyketf .gt_row {
+#yeqkmaijjg .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1049,7 +1528,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   overflow-x: hidden;
 }
 
-#maompyketf .gt_stub {
+#yeqkmaijjg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1062,7 +1541,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#maompyketf .gt_stub_row_group {
+#yeqkmaijjg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1076,15 +1555,15 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   vertical-align: top;
 }
 
-#maompyketf .gt_row_group_first td {
+#yeqkmaijjg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#maompyketf .gt_row_group_first th {
+#yeqkmaijjg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#maompyketf .gt_summary_row {
+#yeqkmaijjg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1094,16 +1573,16 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#maompyketf .gt_first_summary_row {
+#yeqkmaijjg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#maompyketf .gt_first_summary_row.thick {
+#yeqkmaijjg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#maompyketf .gt_last_summary_row {
+#yeqkmaijjg .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1113,7 +1592,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-bottom-color: #D3D3D3;
 }
 
-#maompyketf .gt_grand_summary_row {
+#yeqkmaijjg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1123,7 +1602,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#maompyketf .gt_first_grand_summary_row {
+#yeqkmaijjg .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1133,7 +1612,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-top-color: #D3D3D3;
 }
 
-#maompyketf .gt_last_grand_summary_row_top {
+#yeqkmaijjg .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1143,11 +1622,11 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-bottom-color: #D3D3D3;
 }
 
-#maompyketf .gt_striped {
+#yeqkmaijjg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#maompyketf .gt_table_body {
+#yeqkmaijjg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1156,7 +1635,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-bottom-color: #D3D3D3;
 }
 
-#maompyketf .gt_footnotes {
+#yeqkmaijjg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1170,7 +1649,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-right-color: #D3D3D3;
 }
 
-#maompyketf .gt_footnote {
+#yeqkmaijjg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1179,7 +1658,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#maompyketf .gt_sourcenotes {
+#yeqkmaijjg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1193,7 +1672,7 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   border-right-color: #D3D3D3;
 }
 
-#maompyketf .gt_sourcenote {
+#yeqkmaijjg .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1201,72 +1680,72 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
   padding-right: 5px;
 }
 
-#maompyketf .gt_left {
+#yeqkmaijjg .gt_left {
   text-align: left;
 }
 
-#maompyketf .gt_center {
+#yeqkmaijjg .gt_center {
   text-align: center;
 }
 
-#maompyketf .gt_right {
+#yeqkmaijjg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#maompyketf .gt_font_normal {
+#yeqkmaijjg .gt_font_normal {
   font-weight: normal;
 }
 
-#maompyketf .gt_font_bold {
+#yeqkmaijjg .gt_font_bold {
   font-weight: bold;
 }
 
-#maompyketf .gt_font_italic {
+#yeqkmaijjg .gt_font_italic {
   font-style: italic;
 }
 
-#maompyketf .gt_super {
+#yeqkmaijjg .gt_super {
   font-size: 65%;
 }
 
-#maompyketf .gt_footnote_marks {
+#yeqkmaijjg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#maompyketf .gt_asterisk {
+#yeqkmaijjg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#maompyketf .gt_indent_1 {
+#yeqkmaijjg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#maompyketf .gt_indent_2 {
+#yeqkmaijjg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#maompyketf .gt_indent_3 {
+#yeqkmaijjg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#maompyketf .gt_indent_4 {
+#yeqkmaijjg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#maompyketf .gt_indent_5 {
+#yeqkmaijjg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#maompyketf .katex-display {
+#yeqkmaijjg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#maompyketf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yeqkmaijjg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1311,46 +1790,46 @@ which doesn't make sense because it isn't an artist-and-song title.
 <section id="c.-clean-code" class="slide level2 scrollable">
 <h2>C. Clean: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>watches <span class="ot">&lt;-</span> watches <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="" aria-label="2"></a>   <span class="fu">unnest</span>(subtitles, <span class="at">keep_empty =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="" aria-label="3"></a>   <span class="fu">rename</span>(<span class="at">channel =</span> name) <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="" aria-label="4"></a>   <span class="fu">mutate</span>(<span class="at">title =</span> <span class="fu">str_remove</span>(title, <span class="st">"^Watched "</span>),</span>
-<span id="cb4-5"><a href="" aria-label="5"></a>            <span class="at">video_id =</span> <span class="fu">str_extract</span>(titleUrl, <span class="st">"(?&lt;=v=)[</span><span class="sc">\\</span><span class="st">w-]+$"</span>),</span>
-<span id="cb4-6"><a href="" aria-label="6"></a>            <span class="at">artist =</span> <span class="fu">str_split_fixed</span>(title, <span class="st">" - "</span>, <span class="dv">2</span>)[, <span class="dv">1</span>],</span>
-<span id="cb4-7"><a href="" aria-label="7"></a>            <span class="at">song =</span> <span class="fu">str_split_fixed</span>(title, <span class="st">" - "</span>, <span class="dv">2</span>)[, <span class="dv">2</span>])</span>
-<span id="cb4-8"><a href="" aria-label="8"></a></span>
-<span id="cb4-9"><a href="" aria-label="9"></a>watches <span class="sc">|&gt;</span></span>
-<span id="cb4-10"><a href="" aria-label="10"></a>   <span class="fu">select</span>(title, channel, video_id, artist, song) <span class="sc">|&gt;</span></span>
-<span id="cb4-11"><a href="" aria-label="11"></a>   <span class="fu">gt</span>()</span>
-<span id="cb4-12"><a href="" aria-label="12"></a></span>
-<span id="cb4-13"><a href="" aria-label="13"></a>searches <span class="ot">&lt;-</span> searches <span class="sc">|&gt;</span></span>
-<span id="cb4-14"><a href="" aria-label="14"></a>   <span class="fu">mutate</span>(<span class="at">terms =</span> <span class="fu">str_extract</span>(titleUrl, <span class="st">"(?&lt;==)</span><span class="sc">\\</span><span class="st">S+$"</span>))</span>
-<span id="cb4-15"><a href="" aria-label="15"></a>searches <span class="sc">|&gt;</span></span>
-<span id="cb4-16"><a href="" aria-label="16"></a>   <span class="fu">select</span>(title, terms) <span class="sc">|&gt;</span></span>
-<span id="cb4-17"><a href="" aria-label="17"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a>watches <span class="ot">&lt;-</span> watches <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="" aria-label="2"></a>   <span class="fu">unnest</span>(subtitles, <span class="at">keep_empty =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="" aria-label="3"></a>   <span class="fu">rename</span>(<span class="at">channel =</span> name) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="" aria-label="4"></a>   <span class="fu">mutate</span>(<span class="at">title =</span> <span class="fu">str_remove</span>(title, <span class="st">"^Watched "</span>),</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>            <span class="at">video_id =</span> <span class="fu">str_extract</span>(titleUrl, <span class="st">"(?&lt;=v=)[</span><span class="sc">\\</span><span class="st">w-]+$"</span>),</span>
+<span id="cb3-6"><a href="" aria-label="6"></a>            <span class="at">artist =</span> <span class="fu">str_split_fixed</span>(title, <span class="st">" - "</span>, <span class="dv">2</span>)[, <span class="dv">1</span>],</span>
+<span id="cb3-7"><a href="" aria-label="7"></a>            <span class="at">song =</span> <span class="fu">str_split_fixed</span>(title, <span class="st">" - "</span>, <span class="dv">2</span>)[, <span class="dv">2</span>])</span>
+<span id="cb3-8"><a href="" aria-label="8"></a></span>
+<span id="cb3-9"><a href="" aria-label="9"></a>watches <span class="sc">|&gt;</span></span>
+<span id="cb3-10"><a href="" aria-label="10"></a>   <span class="fu">select</span>(title, channel, video_id, artist, song) <span class="sc">|&gt;</span></span>
+<span id="cb3-11"><a href="" aria-label="11"></a>   <span class="fu">gt</span>()</span>
+<span id="cb3-12"><a href="" aria-label="12"></a></span>
+<span id="cb3-13"><a href="" aria-label="13"></a>searches <span class="ot">&lt;-</span> searches <span class="sc">|&gt;</span></span>
+<span id="cb3-14"><a href="" aria-label="14"></a>   <span class="fu">mutate</span>(<span class="at">terms =</span> <span class="fu">str_extract</span>(titleUrl, <span class="st">"(?&lt;==)</span><span class="sc">\\</span><span class="st">S+$"</span>))</span>
+<span id="cb3-15"><a href="" aria-label="15"></a>searches <span class="sc">|&gt;</span></span>
+<span id="cb3-16"><a href="" aria-label="16"></a>   <span class="fu">select</span>(title, terms) <span class="sc">|&gt;</span></span>
+<span id="cb3-17"><a href="" aria-label="17"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="d.-check-the-times" class="slide level2">
 <h2>D. Check the Times</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="qeqqyzrhad" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qeqqyzrhad table {
+<div id="kfffdbelzf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kfffdbelzf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qeqqyzrhad thead, #qeqqyzrhad tbody, #qeqqyzrhad tfoot, #qeqqyzrhad tr, #qeqqyzrhad td, #qeqqyzrhad th {
+#kfffdbelzf thead, #kfffdbelzf tbody, #kfffdbelzf tfoot, #kfffdbelzf tr, #kfffdbelzf td, #kfffdbelzf th {
   border-style: none;
 }
 
-#qeqqyzrhad p {
+#kfffdbelzf p {
   margin: 0;
   padding: 0;
 }
 
-#qeqqyzrhad .gt_table {
+#kfffdbelzf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1376,12 +1855,12 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-left-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_caption {
+#kfffdbelzf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qeqqyzrhad .gt_title {
+#kfffdbelzf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1393,7 +1872,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-bottom-width: 0;
 }
 
-#qeqqyzrhad .gt_subtitle {
+#kfffdbelzf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1405,7 +1884,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-top-width: 0;
 }
 
-#qeqqyzrhad .gt_heading {
+#kfffdbelzf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1417,13 +1896,13 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-right-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_bottom_border {
+#kfffdbelzf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_col_headings {
+#kfffdbelzf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1438,7 +1917,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-right-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_col_heading {
+#kfffdbelzf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1458,7 +1937,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   overflow-x: hidden;
 }
 
-#qeqqyzrhad .gt_column_spanner_outer {
+#kfffdbelzf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1470,15 +1949,15 @@ which doesn't make sense because it isn't an artist-and-song title.
   padding-right: 4px;
 }
 
-#qeqqyzrhad .gt_column_spanner_outer:first-child {
+#kfffdbelzf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qeqqyzrhad .gt_column_spanner_outer:last-child {
+#kfffdbelzf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qeqqyzrhad .gt_column_spanner {
+#kfffdbelzf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1490,11 +1969,11 @@ which doesn't make sense because it isn't an artist-and-song title.
   width: 100%;
 }
 
-#qeqqyzrhad .gt_spanner_row {
+#kfffdbelzf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qeqqyzrhad .gt_group_heading {
+#kfffdbelzf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1520,7 +1999,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   text-align: left;
 }
 
-#qeqqyzrhad .gt_empty_group_heading {
+#kfffdbelzf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1535,15 +2014,15 @@ which doesn't make sense because it isn't an artist-and-song title.
   vertical-align: middle;
 }
 
-#qeqqyzrhad .gt_from_md > :first-child {
+#kfffdbelzf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qeqqyzrhad .gt_from_md > :last-child {
+#kfffdbelzf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qeqqyzrhad .gt_row {
+#kfffdbelzf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1562,7 +2041,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   overflow-x: hidden;
 }
 
-#qeqqyzrhad .gt_stub {
+#kfffdbelzf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1575,7 +2054,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   padding-right: 5px;
 }
 
-#qeqqyzrhad .gt_stub_row_group {
+#kfffdbelzf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1589,15 +2068,15 @@ which doesn't make sense because it isn't an artist-and-song title.
   vertical-align: top;
 }
 
-#qeqqyzrhad .gt_row_group_first td {
+#kfffdbelzf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qeqqyzrhad .gt_row_group_first th {
+#kfffdbelzf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qeqqyzrhad .gt_summary_row {
+#kfffdbelzf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1607,16 +2086,16 @@ which doesn't make sense because it isn't an artist-and-song title.
   padding-right: 5px;
 }
 
-#qeqqyzrhad .gt_first_summary_row {
+#kfffdbelzf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_first_summary_row.thick {
+#kfffdbelzf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qeqqyzrhad .gt_last_summary_row {
+#kfffdbelzf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1626,7 +2105,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-bottom-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_grand_summary_row {
+#kfffdbelzf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1636,7 +2115,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   padding-right: 5px;
 }
 
-#qeqqyzrhad .gt_first_grand_summary_row {
+#kfffdbelzf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1646,7 +2125,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-top-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_last_grand_summary_row_top {
+#kfffdbelzf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1656,11 +2135,11 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-bottom-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_striped {
+#kfffdbelzf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qeqqyzrhad .gt_table_body {
+#kfffdbelzf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1669,7 +2148,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-bottom-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_footnotes {
+#kfffdbelzf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1683,7 +2162,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-right-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_footnote {
+#kfffdbelzf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1692,7 +2171,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   padding-right: 5px;
 }
 
-#qeqqyzrhad .gt_sourcenotes {
+#kfffdbelzf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1706,7 +2185,7 @@ which doesn't make sense because it isn't an artist-and-song title.
   border-right-color: #D3D3D3;
 }
 
-#qeqqyzrhad .gt_sourcenote {
+#kfffdbelzf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1714,72 +2193,72 @@ which doesn't make sense because it isn't an artist-and-song title.
   padding-right: 5px;
 }
 
-#qeqqyzrhad .gt_left {
+#kfffdbelzf .gt_left {
   text-align: left;
 }
 
-#qeqqyzrhad .gt_center {
+#kfffdbelzf .gt_center {
   text-align: center;
 }
 
-#qeqqyzrhad .gt_right {
+#kfffdbelzf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qeqqyzrhad .gt_font_normal {
+#kfffdbelzf .gt_font_normal {
   font-weight: normal;
 }
 
-#qeqqyzrhad .gt_font_bold {
+#kfffdbelzf .gt_font_bold {
   font-weight: bold;
 }
 
-#qeqqyzrhad .gt_font_italic {
+#kfffdbelzf .gt_font_italic {
   font-style: italic;
 }
 
-#qeqqyzrhad .gt_super {
+#kfffdbelzf .gt_super {
   font-size: 65%;
 }
 
-#qeqqyzrhad .gt_footnote_marks {
+#kfffdbelzf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qeqqyzrhad .gt_asterisk {
+#kfffdbelzf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qeqqyzrhad .gt_indent_1 {
+#kfffdbelzf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qeqqyzrhad .gt_indent_2 {
+#kfffdbelzf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qeqqyzrhad .gt_indent_3 {
+#kfffdbelzf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qeqqyzrhad .gt_indent_4 {
+#kfffdbelzf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qeqqyzrhad .gt_indent_5 {
+#kfffdbelzf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qeqqyzrhad .katex-display {
+#kfffdbelzf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qeqqyzrhad div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kfffdbelzf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1827,49 +2306,49 @@ YouTube records when the video itself starts playing, rather than when the page 
 <section id="d.-check-the-times-code" class="slide level2 scrollable">
 <h2>D. Check the Times: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="co"># watches$time</span></span>
-<span id="cb5-2"><a href="" aria-label="2"></a></span>
-<span id="cb5-3"><a href="" aria-label="3"></a>watches <span class="ot">&lt;-</span> watches <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a href="" aria-label="4"></a>   <span class="fu">mutate</span>(</span>
-<span id="cb5-5"><a href="" aria-label="5"></a>      <span class="at">time =</span> <span class="fu">ymd_hms</span>(time),</span>
-<span id="cb5-6"><a href="" aria-label="6"></a>      <span class="at">pacific_time =</span> <span class="fu">with_tz</span>(time, <span class="st">"America/Los_Angeles"</span>)</span>
-<span id="cb5-7"><a href="" aria-label="7"></a>   )</span>
-<span id="cb5-8"><a href="" aria-label="8"></a></span>
-<span id="cb5-9"><a href="" aria-label="9"></a>watches <span class="sc">|&gt;</span></span>
-<span id="cb5-10"><a href="" aria-label="10"></a>   <span class="fu">mutate</span>(</span>
-<span id="cb5-11"><a href="" aria-label="11"></a>      <span class="at">recorded_time =</span> <span class="fu">format</span>(pacific_time, <span class="st">"%H:%M:%S"</span>), </span>
-<span id="cb5-12"><a href="" aria-label="12"></a>      <span class="at">what_we_did =</span> <span class="fu">c</span>(</span>
-<span id="cb5-13"><a href="" aria-label="13"></a>         <span class="st">"13:15:31"</span>,</span>
-<span id="cb5-14"><a href="" aria-label="14"></a>         <span class="st">"13:09:25"</span>,</span>
-<span id="cb5-15"><a href="" aria-label="15"></a>         <span class="st">"13:02:34"</span>,</span>
-<span id="cb5-16"><a href="" aria-label="16"></a>         <span class="st">"12:50:17"</span></span>
-<span id="cb5-17"><a href="" aria-label="17"></a>      )</span>
-<span id="cb5-18"><a href="" aria-label="18"></a>   ) <span class="sc">|&gt;</span></span>
-<span id="cb5-19"><a href="" aria-label="19"></a>   <span class="fu">select</span>(title, recorded_time, what_we_did) <span class="sc">|&gt;</span></span>
-<span id="cb5-20"><a href="" aria-label="20"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="co"># watches$time</span></span>
+<span id="cb4-2"><a href="" aria-label="2"></a></span>
+<span id="cb4-3"><a href="" aria-label="3"></a>watches <span class="ot">&lt;-</span> watches <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="" aria-label="4"></a>   <span class="fu">mutate</span>(</span>
+<span id="cb4-5"><a href="" aria-label="5"></a>      <span class="at">time =</span> <span class="fu">ymd_hms</span>(time),</span>
+<span id="cb4-6"><a href="" aria-label="6"></a>      <span class="at">pacific_time =</span> <span class="fu">with_tz</span>(time, <span class="st">"America/Los_Angeles"</span>)</span>
+<span id="cb4-7"><a href="" aria-label="7"></a>   )</span>
+<span id="cb4-8"><a href="" aria-label="8"></a></span>
+<span id="cb4-9"><a href="" aria-label="9"></a>watches <span class="sc">|&gt;</span></span>
+<span id="cb4-10"><a href="" aria-label="10"></a>   <span class="fu">mutate</span>(</span>
+<span id="cb4-11"><a href="" aria-label="11"></a>      <span class="at">recorded_time =</span> <span class="fu">format</span>(pacific_time, <span class="st">"%H:%M:%S"</span>), </span>
+<span id="cb4-12"><a href="" aria-label="12"></a>      <span class="at">what_we_did =</span> <span class="fu">c</span>(</span>
+<span id="cb4-13"><a href="" aria-label="13"></a>         <span class="st">"13:15:31"</span>,</span>
+<span id="cb4-14"><a href="" aria-label="14"></a>         <span class="st">"13:09:25"</span>,</span>
+<span id="cb4-15"><a href="" aria-label="15"></a>         <span class="st">"13:02:34"</span>,</span>
+<span id="cb4-16"><a href="" aria-label="16"></a>         <span class="st">"12:50:17"</span></span>
+<span id="cb4-17"><a href="" aria-label="17"></a>      )</span>
+<span id="cb4-18"><a href="" aria-label="18"></a>   ) <span class="sc">|&gt;</span></span>
+<span id="cb4-19"><a href="" aria-label="19"></a>   <span class="fu">select</span>(title, recorded_time, what_we_did) <span class="sc">|&gt;</span></span>
+<span id="cb4-20"><a href="" aria-label="20"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="e.-join" class="slide level2">
 <h2>E. Join</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fbozuaxjms" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#fbozuaxjms table {
+<div id="ocyulhvpzi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ocyulhvpzi table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#fbozuaxjms thead, #fbozuaxjms tbody, #fbozuaxjms tfoot, #fbozuaxjms tr, #fbozuaxjms td, #fbozuaxjms th {
+#ocyulhvpzi thead, #ocyulhvpzi tbody, #ocyulhvpzi tfoot, #ocyulhvpzi tr, #ocyulhvpzi td, #ocyulhvpzi th {
   border-style: none;
 }
 
-#fbozuaxjms p {
+#ocyulhvpzi p {
   margin: 0;
   padding: 0;
 }
 
-#fbozuaxjms .gt_table {
+#ocyulhvpzi .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1895,12 +2374,12 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-left-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_caption {
+#ocyulhvpzi .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#fbozuaxjms .gt_title {
+#ocyulhvpzi .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1912,7 +2391,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-width: 0;
 }
 
-#fbozuaxjms .gt_subtitle {
+#ocyulhvpzi .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1924,7 +2403,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-top-width: 0;
 }
 
-#fbozuaxjms .gt_heading {
+#ocyulhvpzi .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1936,13 +2415,13 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_bottom_border {
+#ocyulhvpzi .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_col_headings {
+#ocyulhvpzi .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1957,7 +2436,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_col_heading {
+#ocyulhvpzi .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1977,7 +2456,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   overflow-x: hidden;
 }
 
-#fbozuaxjms .gt_column_spanner_outer {
+#ocyulhvpzi .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1989,15 +2468,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 4px;
 }
 
-#fbozuaxjms .gt_column_spanner_outer:first-child {
+#ocyulhvpzi .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#fbozuaxjms .gt_column_spanner_outer:last-child {
+#ocyulhvpzi .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#fbozuaxjms .gt_column_spanner {
+#ocyulhvpzi .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2009,11 +2488,11 @@ YouTube records when the video itself starts playing, rather than when the page 
   width: 100%;
 }
 
-#fbozuaxjms .gt_spanner_row {
+#ocyulhvpzi .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#fbozuaxjms .gt_group_heading {
+#ocyulhvpzi .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2039,7 +2518,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   text-align: left;
 }
 
-#fbozuaxjms .gt_empty_group_heading {
+#ocyulhvpzi .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2054,15 +2533,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   vertical-align: middle;
 }
 
-#fbozuaxjms .gt_from_md > :first-child {
+#ocyulhvpzi .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#fbozuaxjms .gt_from_md > :last-child {
+#ocyulhvpzi .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#fbozuaxjms .gt_row {
+#ocyulhvpzi .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2081,7 +2560,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   overflow-x: hidden;
 }
 
-#fbozuaxjms .gt_stub {
+#ocyulhvpzi .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2094,7 +2573,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#fbozuaxjms .gt_stub_row_group {
+#ocyulhvpzi .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2108,15 +2587,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   vertical-align: top;
 }
 
-#fbozuaxjms .gt_row_group_first td {
+#ocyulhvpzi .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#fbozuaxjms .gt_row_group_first th {
+#ocyulhvpzi .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#fbozuaxjms .gt_summary_row {
+#ocyulhvpzi .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2126,16 +2605,16 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#fbozuaxjms .gt_first_summary_row {
+#ocyulhvpzi .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_first_summary_row.thick {
+#ocyulhvpzi .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#fbozuaxjms .gt_last_summary_row {
+#ocyulhvpzi .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2145,7 +2624,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_grand_summary_row {
+#ocyulhvpzi .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2155,7 +2634,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#fbozuaxjms .gt_first_grand_summary_row {
+#ocyulhvpzi .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2165,7 +2644,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-top-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_last_grand_summary_row_top {
+#ocyulhvpzi .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2175,11 +2654,11 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_striped {
+#ocyulhvpzi .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#fbozuaxjms .gt_table_body {
+#ocyulhvpzi .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2188,7 +2667,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_footnotes {
+#ocyulhvpzi .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2202,7 +2681,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_footnote {
+#ocyulhvpzi .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2211,7 +2690,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#fbozuaxjms .gt_sourcenotes {
+#ocyulhvpzi .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2225,7 +2704,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#fbozuaxjms .gt_sourcenote {
+#ocyulhvpzi .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2233,72 +2712,72 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#fbozuaxjms .gt_left {
+#ocyulhvpzi .gt_left {
   text-align: left;
 }
 
-#fbozuaxjms .gt_center {
+#ocyulhvpzi .gt_center {
   text-align: center;
 }
 
-#fbozuaxjms .gt_right {
+#ocyulhvpzi .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#fbozuaxjms .gt_font_normal {
+#ocyulhvpzi .gt_font_normal {
   font-weight: normal;
 }
 
-#fbozuaxjms .gt_font_bold {
+#ocyulhvpzi .gt_font_bold {
   font-weight: bold;
 }
 
-#fbozuaxjms .gt_font_italic {
+#ocyulhvpzi .gt_font_italic {
   font-style: italic;
 }
 
-#fbozuaxjms .gt_super {
+#ocyulhvpzi .gt_super {
   font-size: 65%;
 }
 
-#fbozuaxjms .gt_footnote_marks {
+#ocyulhvpzi .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#fbozuaxjms .gt_asterisk {
+#ocyulhvpzi .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#fbozuaxjms .gt_indent_1 {
+#ocyulhvpzi .gt_indent_1 {
   text-indent: 5px;
 }
 
-#fbozuaxjms .gt_indent_2 {
+#ocyulhvpzi .gt_indent_2 {
   text-indent: 10px;
 }
 
-#fbozuaxjms .gt_indent_3 {
+#ocyulhvpzi .gt_indent_3 {
   text-indent: 15px;
 }
 
-#fbozuaxjms .gt_indent_4 {
+#ocyulhvpzi .gt_indent_4 {
   text-indent: 20px;
 }
 
-#fbozuaxjms .gt_indent_5 {
+#ocyulhvpzi .gt_indent_5 {
   text-indent: 25px;
 }
 
-#fbozuaxjms .katex-display {
+#ocyulhvpzi .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#fbozuaxjms div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ocyulhvpzi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2319,23 +2798,23 @@ YouTube records when the video itself starts playing, rather than when the page 
 </div>
 </div>
 <div class="cell-output-display">
-<div id="gdebjjcknf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gdebjjcknf table {
+<div id="wsqyjcqhre" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wsqyjcqhre table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gdebjjcknf thead, #gdebjjcknf tbody, #gdebjjcknf tfoot, #gdebjjcknf tr, #gdebjjcknf td, #gdebjjcknf th {
+#wsqyjcqhre thead, #wsqyjcqhre tbody, #wsqyjcqhre tfoot, #wsqyjcqhre tr, #wsqyjcqhre td, #wsqyjcqhre th {
   border-style: none;
 }
 
-#gdebjjcknf p {
+#wsqyjcqhre p {
   margin: 0;
   padding: 0;
 }
 
-#gdebjjcknf .gt_table {
+#wsqyjcqhre .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2361,12 +2840,12 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-left-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_caption {
+#wsqyjcqhre .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gdebjjcknf .gt_title {
+#wsqyjcqhre .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2378,7 +2857,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-width: 0;
 }
 
-#gdebjjcknf .gt_subtitle {
+#wsqyjcqhre .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2390,7 +2869,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-top-width: 0;
 }
 
-#gdebjjcknf .gt_heading {
+#wsqyjcqhre .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2402,13 +2881,13 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_bottom_border {
+#wsqyjcqhre .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_col_headings {
+#wsqyjcqhre .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2423,7 +2902,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_col_heading {
+#wsqyjcqhre .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2443,7 +2922,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   overflow-x: hidden;
 }
 
-#gdebjjcknf .gt_column_spanner_outer {
+#wsqyjcqhre .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2455,15 +2934,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 4px;
 }
 
-#gdebjjcknf .gt_column_spanner_outer:first-child {
+#wsqyjcqhre .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gdebjjcknf .gt_column_spanner_outer:last-child {
+#wsqyjcqhre .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gdebjjcknf .gt_column_spanner {
+#wsqyjcqhre .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2475,11 +2954,11 @@ YouTube records when the video itself starts playing, rather than when the page 
   width: 100%;
 }
 
-#gdebjjcknf .gt_spanner_row {
+#wsqyjcqhre .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gdebjjcknf .gt_group_heading {
+#wsqyjcqhre .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2505,7 +2984,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   text-align: left;
 }
 
-#gdebjjcknf .gt_empty_group_heading {
+#wsqyjcqhre .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2520,15 +2999,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   vertical-align: middle;
 }
 
-#gdebjjcknf .gt_from_md > :first-child {
+#wsqyjcqhre .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gdebjjcknf .gt_from_md > :last-child {
+#wsqyjcqhre .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gdebjjcknf .gt_row {
+#wsqyjcqhre .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2547,7 +3026,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   overflow-x: hidden;
 }
 
-#gdebjjcknf .gt_stub {
+#wsqyjcqhre .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2560,7 +3039,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#gdebjjcknf .gt_stub_row_group {
+#wsqyjcqhre .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2574,15 +3053,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   vertical-align: top;
 }
 
-#gdebjjcknf .gt_row_group_first td {
+#wsqyjcqhre .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gdebjjcknf .gt_row_group_first th {
+#wsqyjcqhre .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gdebjjcknf .gt_summary_row {
+#wsqyjcqhre .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2592,16 +3071,16 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#gdebjjcknf .gt_first_summary_row {
+#wsqyjcqhre .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_first_summary_row.thick {
+#wsqyjcqhre .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gdebjjcknf .gt_last_summary_row {
+#wsqyjcqhre .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2611,7 +3090,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_grand_summary_row {
+#wsqyjcqhre .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2621,7 +3100,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#gdebjjcknf .gt_first_grand_summary_row {
+#wsqyjcqhre .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2631,7 +3110,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-top-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_last_grand_summary_row_top {
+#wsqyjcqhre .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2641,11 +3120,11 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_striped {
+#wsqyjcqhre .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gdebjjcknf .gt_table_body {
+#wsqyjcqhre .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2654,7 +3133,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_footnotes {
+#wsqyjcqhre .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2668,7 +3147,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_footnote {
+#wsqyjcqhre .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2677,7 +3156,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#gdebjjcknf .gt_sourcenotes {
+#wsqyjcqhre .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2691,7 +3170,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#gdebjjcknf .gt_sourcenote {
+#wsqyjcqhre .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2699,72 +3178,72 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#gdebjjcknf .gt_left {
+#wsqyjcqhre .gt_left {
   text-align: left;
 }
 
-#gdebjjcknf .gt_center {
+#wsqyjcqhre .gt_center {
   text-align: center;
 }
 
-#gdebjjcknf .gt_right {
+#wsqyjcqhre .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gdebjjcknf .gt_font_normal {
+#wsqyjcqhre .gt_font_normal {
   font-weight: normal;
 }
 
-#gdebjjcknf .gt_font_bold {
+#wsqyjcqhre .gt_font_bold {
   font-weight: bold;
 }
 
-#gdebjjcknf .gt_font_italic {
+#wsqyjcqhre .gt_font_italic {
   font-style: italic;
 }
 
-#gdebjjcknf .gt_super {
+#wsqyjcqhre .gt_super {
   font-size: 65%;
 }
 
-#gdebjjcknf .gt_footnote_marks {
+#wsqyjcqhre .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gdebjjcknf .gt_asterisk {
+#wsqyjcqhre .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gdebjjcknf .gt_indent_1 {
+#wsqyjcqhre .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gdebjjcknf .gt_indent_2 {
+#wsqyjcqhre .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gdebjjcknf .gt_indent_3 {
+#wsqyjcqhre .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gdebjjcknf .gt_indent_4 {
+#wsqyjcqhre .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gdebjjcknf .gt_indent_5 {
+#wsqyjcqhre .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gdebjjcknf .katex-display {
+#wsqyjcqhre .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gdebjjcknf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wsqyjcqhre div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2785,23 +3264,23 @@ YouTube records when the video itself starts playing, rather than when the page 
 </div>
 </div>
 <div class="cell-output-display">
-<div id="qxyggkdajw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qxyggkdajw table {
+<div id="zikgzskiax" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#zikgzskiax table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qxyggkdajw thead, #qxyggkdajw tbody, #qxyggkdajw tfoot, #qxyggkdajw tr, #qxyggkdajw td, #qxyggkdajw th {
+#zikgzskiax thead, #zikgzskiax tbody, #zikgzskiax tfoot, #zikgzskiax tr, #zikgzskiax td, #zikgzskiax th {
   border-style: none;
 }
 
-#qxyggkdajw p {
+#zikgzskiax p {
   margin: 0;
   padding: 0;
 }
 
-#qxyggkdajw .gt_table {
+#zikgzskiax .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2827,12 +3306,12 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-left-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_caption {
+#zikgzskiax .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qxyggkdajw .gt_title {
+#zikgzskiax .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2844,7 +3323,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-width: 0;
 }
 
-#qxyggkdajw .gt_subtitle {
+#zikgzskiax .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2856,7 +3335,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-top-width: 0;
 }
 
-#qxyggkdajw .gt_heading {
+#zikgzskiax .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2868,13 +3347,13 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_bottom_border {
+#zikgzskiax .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_col_headings {
+#zikgzskiax .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2889,7 +3368,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_col_heading {
+#zikgzskiax .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2909,7 +3388,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   overflow-x: hidden;
 }
 
-#qxyggkdajw .gt_column_spanner_outer {
+#zikgzskiax .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2921,15 +3400,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 4px;
 }
 
-#qxyggkdajw .gt_column_spanner_outer:first-child {
+#zikgzskiax .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qxyggkdajw .gt_column_spanner_outer:last-child {
+#zikgzskiax .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qxyggkdajw .gt_column_spanner {
+#zikgzskiax .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2941,11 +3420,11 @@ YouTube records when the video itself starts playing, rather than when the page 
   width: 100%;
 }
 
-#qxyggkdajw .gt_spanner_row {
+#zikgzskiax .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qxyggkdajw .gt_group_heading {
+#zikgzskiax .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2971,7 +3450,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   text-align: left;
 }
 
-#qxyggkdajw .gt_empty_group_heading {
+#zikgzskiax .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2986,15 +3465,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   vertical-align: middle;
 }
 
-#qxyggkdajw .gt_from_md > :first-child {
+#zikgzskiax .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qxyggkdajw .gt_from_md > :last-child {
+#zikgzskiax .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qxyggkdajw .gt_row {
+#zikgzskiax .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3013,7 +3492,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   overflow-x: hidden;
 }
 
-#qxyggkdajw .gt_stub {
+#zikgzskiax .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3026,7 +3505,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#qxyggkdajw .gt_stub_row_group {
+#zikgzskiax .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3040,15 +3519,15 @@ YouTube records when the video itself starts playing, rather than when the page 
   vertical-align: top;
 }
 
-#qxyggkdajw .gt_row_group_first td {
+#zikgzskiax .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qxyggkdajw .gt_row_group_first th {
+#zikgzskiax .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qxyggkdajw .gt_summary_row {
+#zikgzskiax .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3058,16 +3537,16 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#qxyggkdajw .gt_first_summary_row {
+#zikgzskiax .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_first_summary_row.thick {
+#zikgzskiax .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qxyggkdajw .gt_last_summary_row {
+#zikgzskiax .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3077,7 +3556,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_grand_summary_row {
+#zikgzskiax .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3087,7 +3566,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#qxyggkdajw .gt_first_grand_summary_row {
+#zikgzskiax .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3097,7 +3576,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-top-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_last_grand_summary_row_top {
+#zikgzskiax .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3107,11 +3586,11 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_striped {
+#zikgzskiax .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qxyggkdajw .gt_table_body {
+#zikgzskiax .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3120,7 +3599,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-bottom-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_footnotes {
+#zikgzskiax .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3134,7 +3613,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_footnote {
+#zikgzskiax .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3143,7 +3622,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#qxyggkdajw .gt_sourcenotes {
+#zikgzskiax .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3157,7 +3636,7 @@ YouTube records when the video itself starts playing, rather than when the page 
   border-right-color: #D3D3D3;
 }
 
-#qxyggkdajw .gt_sourcenote {
+#zikgzskiax .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3165,72 +3644,72 @@ YouTube records when the video itself starts playing, rather than when the page 
   padding-right: 5px;
 }
 
-#qxyggkdajw .gt_left {
+#zikgzskiax .gt_left {
   text-align: left;
 }
 
-#qxyggkdajw .gt_center {
+#zikgzskiax .gt_center {
   text-align: center;
 }
 
-#qxyggkdajw .gt_right {
+#zikgzskiax .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qxyggkdajw .gt_font_normal {
+#zikgzskiax .gt_font_normal {
   font-weight: normal;
 }
 
-#qxyggkdajw .gt_font_bold {
+#zikgzskiax .gt_font_bold {
   font-weight: bold;
 }
 
-#qxyggkdajw .gt_font_italic {
+#zikgzskiax .gt_font_italic {
   font-style: italic;
 }
 
-#qxyggkdajw .gt_super {
+#zikgzskiax .gt_super {
   font-size: 65%;
 }
 
-#qxyggkdajw .gt_footnote_marks {
+#zikgzskiax .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qxyggkdajw .gt_asterisk {
+#zikgzskiax .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qxyggkdajw .gt_indent_1 {
+#zikgzskiax .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qxyggkdajw .gt_indent_2 {
+#zikgzskiax .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qxyggkdajw .gt_indent_3 {
+#zikgzskiax .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qxyggkdajw .gt_indent_4 {
+#zikgzskiax .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qxyggkdajw .gt_indent_5 {
+#zikgzskiax .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qxyggkdajw .katex-display {
+#zikgzskiax .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qxyggkdajw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#zikgzskiax div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3258,9 +3737,9 @@ YouTube records when the video itself starts playing, rather than when the page 
 </div>
 </div>
 <!--
-Watched but never saved: Central Limit Theorem video
+Saved but never watched: Central Limit Theorem video
 
-Saved but never watched: Nina Simone's Sinnerman
+Watched but never saved: Nina Simone's Sinnerman
 
 The join didn't find the Khruangbin video because the video was listed under the channel Dead Oceans, not Khruangbin. Even though Khruangbin was one of the artists, the channel names don't match.
 
@@ -3270,34 +3749,57 @@ The join didn't find the Khruangbin video because the video was listed under the
 <section id="e.-join-code" class="slide level2 scrollable">
 <h2>E. Join: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a>saved_not_watched <span class="ot">&lt;-</span> <span class="fu">anti_join</span>(stat133, watches, <span class="at">by =</span> <span class="fu">join_by</span>(</span>
-<span id="cb6-2"><a href="" aria-label="2"></a>   <span class="st">`</span><span class="at">Video ID</span><span class="st">`</span> <span class="sc">==</span> video_id</span>
-<span id="cb6-3"><a href="" aria-label="3"></a>   ))</span>
-<span id="cb6-4"><a href="" aria-label="4"></a></span>
-<span id="cb6-5"><a href="" aria-label="5"></a>watched_not_saved <span class="ot">&lt;-</span> <span class="fu">anti_join</span>(watches, stat133, <span class="at">by =</span> <span class="fu">join_by</span>(</span>
-<span id="cb6-6"><a href="" aria-label="6"></a>   video_id <span class="sc">==</span> <span class="st">`</span><span class="at">Video ID</span><span class="st">`</span></span>
-<span id="cb6-7"><a href="" aria-label="7"></a>   ))</span>
-<span id="cb6-8"><a href="" aria-label="8"></a></span>
-<span id="cb6-9"><a href="" aria-label="9"></a>subscriptions_and_watches <span class="ot">&lt;-</span> <span class="fu">left_join</span>(subscriptions, watches, <span class="at">by =</span> <span class="fu">join_by</span>(</span>
-<span id="cb6-10"><a href="" aria-label="10"></a>   <span class="st">`</span><span class="at">Channel Title</span><span class="st">`</span> <span class="sc">==</span> channel</span>
-<span id="cb6-11"><a href="" aria-label="11"></a>   ))</span>
-<span id="cb6-12"><a href="" aria-label="12"></a></span>
-<span id="cb6-13"><a href="" aria-label="13"></a>saved_not_watched <span class="sc">|&gt;</span></span>
-<span id="cb6-14"><a href="" aria-label="14"></a>   <span class="fu">select</span>(<span class="st">`</span><span class="at">Video ID</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-15"><a href="" aria-label="15"></a>   <span class="fu">gt</span>()</span>
-<span id="cb6-16"><a href="" aria-label="16"></a></span>
-<span id="cb6-17"><a href="" aria-label="17"></a>watched_not_saved <span class="sc">|&gt;</span> </span>
-<span id="cb6-18"><a href="" aria-label="18"></a>   <span class="fu">select</span>(title) <span class="sc">|&gt;</span></span>
-<span id="cb6-19"><a href="" aria-label="19"></a>   <span class="fu">gt</span>()</span>
-<span id="cb6-20"><a href="" aria-label="20"></a></span>
-<span id="cb6-21"><a href="" aria-label="21"></a>subscriptions_and_watches <span class="sc">|&gt;</span> </span>
-<span id="cb6-22"><a href="" aria-label="22"></a>   <span class="fu">select</span>(<span class="st">`</span><span class="at">Channel Title</span><span class="st">`</span>, title) <span class="sc">|&gt;</span> </span>
-<span id="cb6-23"><a href="" aria-label="23"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a>saved_not_watched <span class="ot">&lt;-</span> <span class="fu">anti_join</span>(stat133, watches, <span class="at">by =</span> <span class="fu">join_by</span>(</span>
+<span id="cb5-2"><a href="" aria-label="2"></a>   <span class="st">`</span><span class="at">Video ID</span><span class="st">`</span> <span class="sc">==</span> video_id</span>
+<span id="cb5-3"><a href="" aria-label="3"></a>   ))</span>
+<span id="cb5-4"><a href="" aria-label="4"></a></span>
+<span id="cb5-5"><a href="" aria-label="5"></a>watched_not_saved <span class="ot">&lt;-</span> <span class="fu">anti_join</span>(watches, stat133, <span class="at">by =</span> <span class="fu">join_by</span>(</span>
+<span id="cb5-6"><a href="" aria-label="6"></a>   video_id <span class="sc">==</span> <span class="st">`</span><span class="at">Video ID</span><span class="st">`</span></span>
+<span id="cb5-7"><a href="" aria-label="7"></a>   ))</span>
+<span id="cb5-8"><a href="" aria-label="8"></a></span>
+<span id="cb5-9"><a href="" aria-label="9"></a>subscriptions_and_watches <span class="ot">&lt;-</span> <span class="fu">left_join</span>(subscriptions, watches, <span class="at">by =</span> <span class="fu">join_by</span>(</span>
+<span id="cb5-10"><a href="" aria-label="10"></a>   <span class="st">`</span><span class="at">Channel Title</span><span class="st">`</span> <span class="sc">==</span> channel</span>
+<span id="cb5-11"><a href="" aria-label="11"></a>   ))</span>
+<span id="cb5-12"><a href="" aria-label="12"></a></span>
+<span id="cb5-13"><a href="" aria-label="13"></a>saved_not_watched <span class="sc">|&gt;</span></span>
+<span id="cb5-14"><a href="" aria-label="14"></a>   <span class="fu">select</span>(<span class="st">`</span><span class="at">Video ID</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-15"><a href="" aria-label="15"></a>   <span class="fu">gt</span>()</span>
+<span id="cb5-16"><a href="" aria-label="16"></a></span>
+<span id="cb5-17"><a href="" aria-label="17"></a>watched_not_saved <span class="sc">|&gt;</span> </span>
+<span id="cb5-18"><a href="" aria-label="18"></a>   <span class="fu">select</span>(title) <span class="sc">|&gt;</span></span>
+<span id="cb5-19"><a href="" aria-label="19"></a>   <span class="fu">gt</span>()</span>
+<span id="cb5-20"><a href="" aria-label="20"></a></span>
+<span id="cb5-21"><a href="" aria-label="21"></a>subscriptions_and_watches <span class="sc">|&gt;</span> </span>
+<span id="cb5-22"><a href="" aria-label="22"></a>   <span class="fu">select</span>(<span class="st">`</span><span class="at">Channel Title</span><span class="st">`</span>, title) <span class="sc">|&gt;</span> </span>
+<span id="cb5-23"><a href="" aria-label="23"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="f.-compare-to-the-record" class="slide level2">
 <h2>F. Compare to the Record</h2>
-<p>[Your list of actions that left no trace here.]</p>
+<p><strong>Actions that left no trace:</strong></p>
+<ul>
+<li>Opening the 3Blue1Brown channel page</li>
+<li>Clicking on the Rosling video when the page stalled</li>
+<li>The advertisements before and after videos</li>
+<li>Liking <em>Tú sí sabes quererme</em></li>
+<li>Pausing <em>Sinnerman</em> and <em>Texas Sun</em></li>
+<li>The silent preview of the Central Limit Theorem video</li>
+<li>Opening the stat133 playlist</li>
+<li>The first viewing of <em>Texas Sun</em></li>
+<li>Skipping the St.&nbsp;Jude ad</li>
+<li>The videos playing to the end</li>
+</ul>
+<!-- 
+1. I originally predicted 6 watch-history records, but there were only 4. I correctly predicted the 4 searches, the 4 videos in the stat133 playlist, and the 2 subscriptions.
+
+I was most surprised that the first viewing of Texas Sun wasn't recorded, even thought the video played all the way through. Only the second viewing appeared in the watch history, even though it was paused after about a minute.
+
+2. YouTube's watch history records certain video playback events, with the video's title, URL, channel, and the time the video started playing. It doesn't record every time a video is opened or every time it is played.
+
+It also doesn't record actions like pausing, liking, or watching advertisements in the watch-history file. The history is not a complete record of everything someone does on YouTube.
+
+3. This means that the number of events in an app's data export doesn't necessarily equal the number of times someone actually did something. Some actions might not be recorded, and repeated actions might only appear once. When analyzing my own data in Part 2, I need to understand wht counts as an event before making conclusions about my behavior.
+-->
 </section></section>
 <section>
 <section id="part-2-your-app-your-data" class="title-slide slide level1 center">
@@ -3310,7 +3812,7 @@ The join didn't find the Khruangbin video because the video was listed under the
 <section id="a.-take-inventory-code" class="slide level2 scrollable">
 <h2>A. Take Inventory: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="b.-when-did-it-happen" class="slide level2">
@@ -3319,7 +3821,7 @@ The join didn't find the Khruangbin video because the video was listed under the
 <section id="b.-when-did-it-happen-code" class="slide level2 scrollable">
 <h2>B. When Did It Happen?: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="c.-what-did-you-do" class="slide level2">
@@ -3328,7 +3830,7 @@ The join didn't find the Khruangbin video because the video was listed under the
 <section id="c.-what-did-you-do-code" class="slide level2 scrollable">
 <h2>C. What Did You Do?: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="d.-was-i-in-class" class="slide level2">
@@ -3337,7 +3839,7 @@ The join didn't find the Khruangbin video because the video was listed under the
 <section id="d.-was-i-in-class-code" class="slide level2 scrollable">
 <h2>D. Was I in Class?: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="e.-your-question" class="slide level2">
@@ -3346,7 +3848,7 @@ The join didn't find the Khruangbin video because the video was listed under the
 <section id="e.-your-question-code" class="slide level2 scrollable">
 <h2>E. Your Question: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="f.-what-do-they-know" class="slide level2">
