@@ -271,8 +271,75 @@ It also doesn't record actions like pausing, liking, or watching advertisements 
 ```{r}
 #| label: p2-a
 #| echo: false
-# Your code here.
+files <- list.files("data", recursive = TRUE)
+file_types <- tibble(
+   file = files,
+   format = case_when(
+      str_detect(files, "\\.json$") ~ "JSON",
+      str_detect(files, "\\.csv$") ~ "CSV",
+      str_detect(files, "\\.pdf$") ~ "PDF",
+      TRUE ~ "Other"
+   )
+)
+
+file_types |>
+   count(format) |>
+   gt()
+
+paths <- list.files(
+   "data",
+   pattern = "Streaming_History_Audio_.*\\.json$",
+   recursive = TRUE,
+   full.names = TRUE
+)
+
+events <- lapply(paths, fromJSON) |>
+   bind_rows()
+
+tibble(
+  Observations = nrow(events),
+  Variables = ncol(events)
+) |>
+  gt()
+
+events |>
+   select(
+      time = ts,
+      song = master_metadata_track_name,
+      artist = master_metadata_album_artist_name,
+      duration_ms = ms_played,
+      reason_start,
+      reason_end
+   ) |>
+   head(5) |>
+   gt()
+
 ```
+
+<!--
+1. I chose Spotify. There are 15 files in my export. 14 of them are JSON and one is a pdf. 
+
+2. I am using all 10 audio JSON files, covering 2021-2026. These contain my Spotify listening history, which will let me analyze how my listening habits have changed overtime. Since I am focusing on music, I'll be leaving out the four video JSON files.
+
+The files contain IP addresses, device information, and reasons playback started and stopped which is more detailed than a simple list of songs played and is information that I wasn't expecting Spotify to track. 
+
+3. events contains 122,646 rows: Each represents one recorded Spotify playback event. And 23 columns: These describe each event, including the song, artist, timestamp, listening duration, and playback behavior
+
+4. One row represents one Spotify playback event, not necessarily one complete song listen. (Ex: rows 2, Broccoli played for 25.2 seconds; row 3, Broccoli played for about 3 minutes and 20 seconds. Even though both rows refer to the same song, Spotify recorded two separate playback events.)
+
+Column meanings: 
+
+- ts: timestamp of the playback event
+- platform: device or operating system used
+- ms_played: duration played in milliseconds
+- conn_country: country associated with the connection
+- master_metadata_track_name: song title
+- master_metadata_album_artist_name: artist
+- reason_start: why playback started
+- reason_end: why playback stopped
+- shuffle: whether shuffle was enabled
+- offline: whether playback occurred offline
+-->
 
 ## A. Take Inventory: Code {.scrollable}
 
