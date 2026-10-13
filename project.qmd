@@ -32,6 +32,8 @@ Code slides are marked {.scrollable} so long code still fits. For data frame out
 #| include: false
 library(jsonlite)
 library(readr)
+library(dplyr)
+library(tidyverse)
 ```
 
 # Part 1: Staff YouTube Data
@@ -39,23 +41,23 @@ library(readr)
 ## A. Predict
 
 **Watch History: 6 records**
-3: *Texas Sun*
-1: Rosling
-1: Natalia Lafourcade
-1: Nina Simone
+
+3: *Texas Sun*; 1: Rosling; 1: Natalia Lafourcade; 1: Nina Simone
+
 I did not include:
-- Rosling video from the first time it was clicked because it never played
-- ads
-- the central limit theorem's silent preview.
+Rosling video from the first time it was clicked because it never played, ads, the central limit theorem's silent preview.
 
 **Search History: 4 records**
-- hans rosling 200 countries
-- 3Blue1Brown central limit theorem
-- galton board
-- hasta la raíz
 
-**Playlist:** 4 videos(Rosling, *Texas Sun*, *Tú sí sabes quererme*, Central Limit Theorem)
-**Subscriptions:** 2 channels (3Blue1Brown and Khruangbin) 
+hans rosling 200 countries; 3Blue1Brown central limit theorem; galton board; hasta la raíz
+
+**Playlist:** 4 videos
+
+(Rosling, *Texas Sun*, *Tú sí sabes quererme*, Central Limit Theorem)
+
+**Subscriptions:** 2 channels 
+
+(3Blue1Brown and Khruangbin) 
 
 ## B. Import
 
@@ -70,18 +72,26 @@ stat133 <- read_csv("data-staff/YouTube and YouTube Music/playlists/stat133-vide
 subscriptions <- read_csv("data-staff/YouTube and YouTube Music/subscriptions/subscriptions.csv")
 
 head(watches)
-head(searches)
-head(playlists)
-head(stat133)
-head(subscriptions)
+# head(searches)
+# head(playlists)
+# head(stat133)
+# head(subscriptions)
 ```
 
 **One row represents...**
-watches: one recorded video watched
-searches: one YouTube search
-playlists: one created playlist
-stat133: one video saved to the stat133 playlist
-subscriptions: one subscribed channel
+
+- watches: one recorded video watched
+- searches: one YouTube search
+- playlists: one created playlist
+- stat133: one video saved to the stat133 playlist
+- subscriptions: one subscribed channel
+
+
+subtitles, products, and activityControls are lists.  
+The subtitles column holds the channel information. Each element holds the channel's name and url.
+
+
+JSON can hold more complicated structures than CSV. Since watches contains nested lists, JSON can preserve that structure, while CSV would require flattening the data or storing it in a more confusing way.
 
 ## B. Import: Code {.scrollable}
 
