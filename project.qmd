@@ -30,7 +30,8 @@ Code slides are marked {.scrollable} so long code still fits. For data frame out
 ```{r}
 #| label: setup
 #| include: false
-# Load the packages you use here.
+library(jsonlite)
+library(readr)
 ```
 
 # Part 1: Staff YouTube Data
@@ -61,8 +62,26 @@ I did not include:
 ```{r}
 #| label: p1-b
 #| echo: false
-# Your code here.
+list.files("data-staff/YouTube and YouTube Music/", recursive = TRUE)
+watches <- fromJSON("data-staff/YouTube and YouTube Music/history/watch-history.json")
+searches <- fromJSON("data-staff/YouTube and YouTube Music/history/search-history.json")
+playlists <- read_csv("data-staff/YouTube and YouTube Music/playlists/playlists.csv")
+stat133 <- read_csv("data-staff/YouTube and YouTube Music/playlists/stat133-videos.csv")
+subscriptions <- read_csv("data-staff/YouTube and YouTube Music/subscriptions/subscriptions.csv")
+
+head(watches)
+head(searches)
+head(playlists)
+head(stat133)
+head(subscriptions)
 ```
+
+**One row represents...**
+watches: one recorded video watched
+searches: one YouTube search
+playlists: one created playlist
+stat133: one video saved to the stat133 playlist
+subscriptions: one subscribed channel
 
 ## B. Import: Code {.scrollable}
 
