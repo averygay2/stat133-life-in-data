@@ -189,8 +189,42 @@ YouTube records when the video itself starts playing, rather than when the page 
 ```{r}
 #| label: p1-e
 #| echo: false
-# Your code here.
+saved_not_watched <- anti_join(stat133, watches, by = join_by(
+   `Video ID` == video_id
+   ))
+
+watched_not_saved <- anti_join(watches, stat133, by = join_by(
+   video_id == `Video ID`
+   ))
+
+subscriptions_and_watches <- left_join(subscriptions, watches, by = join_by(
+   `Channel Title` == channel
+   ))
+
+saved_not_watched |>
+   select(`Video ID`) |>
+   gt()
+
+watched_not_saved |> 
+   select(title) |>
+   gt()
+
+subscriptions_and_watches |> 
+   select(`Channel Title`, title) |> 
+   gt()
+
 ```
+
+<!--
+Watched but never saved: Central Limit Theorem video
+
+Saved but never watched: Nina Simone's Sinnerman
+
+The join didn't find the Khruangbin video because the video was listed under the channel Dead Oceans, not Khruangbin. Even though Khruangbin was one of the artists, the channel names don't match.
+
+3Blue1Brown was the only subscribed channel that was never watched. The staff searched for a 3Blue1Brown video, but only saw a silent preview in the search results and never actually opened it.
+-->
+
 
 ## E. Join: Code {.scrollable}
 
