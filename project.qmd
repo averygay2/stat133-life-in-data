@@ -1,6 +1,6 @@
 ---
 title: Your Life in Data
-author: Your Name Here
+author: Avery Gay
 format: revealjs
 ---
 
