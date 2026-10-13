@@ -37,7 +37,24 @@ Code slides are marked {.scrollable} so long code still fits. For data frame out
 
 ## A. Predict
 
-[Your predictions here.]
+**Watch History: 6 records**
+3: *Texas Sun*
+1: Rosling
+1: Natalia Lafourcade
+1: Nina Simone
+I did not include:
+- Rosling video from the first time it was clicked because it never played
+- ads
+- the central limit theorem's silent preview.
+
+**Search History: 4 records**
+- hans rosling 200 countries
+- 3Blue1Brown central limit theorem
+- galton board
+- hasta la raíz
+
+**Playlist:** 4 videos(Rosling, *Texas Sun*, *Tú sí sabes quererme*, Central Limit Theorem)
+**Subscriptions:** 2 channels (3Blue1Brown and Khruangbin) 
 
 ## B. Import
 
