@@ -288,17 +288,22 @@ Code slides are marked {.scrollable} so long code still fits. For data frame out
 4 2026-10-10T19:50:17.108Z  YouTube YouTube watch history</code></pre>
 </div>
 </div>
-<p><strong>One row represents…</strong></p>
-<ul>
-<li>watches: one recorded video watched</li>
-<li>searches: one YouTube search</li>
-<li>playlists: one created playlist</li>
-<li>stat133: one video saved to the stat133 playlist</li>
-<li>subscriptions: one subscribed channel</li>
-</ul>
-<p>subtitles, products, and activityControls are lists.<br>
-The subtitles column holds the channel information. Each element holds the channel’s name and url.</p>
-<p>JSON can hold more complicated structures than CSV. Since watches contains nested lists, JSON can preserve that structure, while CSV would require flattening the data or storing it in a more confusing way.</p>
+<!--
+**One row represents...**
+
+- watches: one recorded video watched
+- searches: one YouTube search
+- playlists: one created playlist
+- stat133: one video saved to the stat133 playlist
+- subscriptions: one subscribed channel
+
+
+subtitles, products, and activityControls are lists.  
+The subtitles column holds the channel information. Each element holds the channel's name and url.
+
+
+JSON can hold more complicated structures than CSV. Since watches contains nested lists, JSON can preserve that structure, while CSV would require flattening the data or storing it in a more confusing way.
+-->
 </section>
 <section id="b.-import-code" class="slide level2 scrollable">
 <h2>B. Import: Code</h2>
@@ -319,11 +324,1010 @@ The subtitles column holds the channel information. Each element holds the chann
 </section>
 <section id="c.-clean" class="slide level2">
 <h2>C. Clean</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="qyujglosgo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qyujglosgo table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#qyujglosgo thead, #qyujglosgo tbody, #qyujglosgo tfoot, #qyujglosgo tr, #qyujglosgo td, #qyujglosgo th {
+  border-style: none;
+}
+
+#qyujglosgo p {
+  margin: 0;
+  padding: 0;
+}
+
+#qyujglosgo .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#qyujglosgo .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#qyujglosgo .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#qyujglosgo .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#qyujglosgo .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#qyujglosgo .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#qyujglosgo .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#qyujglosgo .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#qyujglosgo .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#qyujglosgo .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#qyujglosgo .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#qyujglosgo .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#qyujglosgo .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#qyujglosgo .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#qyujglosgo .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qyujglosgo .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#qyujglosgo .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#qyujglosgo .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#qyujglosgo .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qyujglosgo .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#qyujglosgo .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qyujglosgo .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#qyujglosgo .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qyujglosgo .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#qyujglosgo .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#qyujglosgo .gt_left {
+  text-align: left;
+}
+
+#qyujglosgo .gt_center {
+  text-align: center;
+}
+
+#qyujglosgo .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#qyujglosgo .gt_font_normal {
+  font-weight: normal;
+}
+
+#qyujglosgo .gt_font_bold {
+  font-weight: bold;
+}
+
+#qyujglosgo .gt_font_italic {
+  font-style: italic;
+}
+
+#qyujglosgo .gt_super {
+  font-size: 65%;
+}
+
+#qyujglosgo .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#qyujglosgo .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#qyujglosgo .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#qyujglosgo .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#qyujglosgo .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#qyujglosgo .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#qyujglosgo .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#qyujglosgo .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#qyujglosgo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="title" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">title</th>
+<th id="channel" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">channel</th>
+<th id="video_id" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">video_id</th>
+<th id="artist" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">artist</th>
+<th id="song" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">song</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="title">Khruangbin &amp; Leon Bridges - Texas Sun (Official Video)</td>
+<td class="gt_row gt_left" headers="channel">Dead Oceans</td>
+<td class="gt_row gt_left" headers="video_id">Whe7MURlKLw</td>
+<td class="gt_row gt_left" headers="artist">Khruangbin &amp; Leon Bridges</td>
+<td class="gt_row gt_left" headers="song">Texas Sun (Official Video)</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="title">Nina Simone - Sinnerman (Audio)</td>
+<td class="gt_row gt_left" headers="channel">NinaSimoneVEVO</td>
+<td class="gt_row gt_left" headers="video_id">4IACZdwwJI4</td>
+<td class="gt_row gt_left" headers="artist">Nina Simone</td>
+<td class="gt_row gt_left" headers="song">Sinnerman (Audio)</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="title">Natalia Lafourcade - Tú sí sabes quererme (en manos de Los Macorinos)</td>
+<td class="gt_row gt_left" headers="channel">NLaFourcadeVEVO</td>
+<td class="gt_row gt_left" headers="video_id">ABLT6hdgEek</td>
+<td class="gt_row gt_left" headers="artist">Natalia Lafourcade</td>
+<td class="gt_row gt_left" headers="song">Tú sí sabes quererme (en manos de Los Macorinos)</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="title">Hans Rosling's 200 Countries, 200 Years, 4 Minutes - The Joy of Stats - BBC</td>
+<td class="gt_row gt_left" headers="channel">BBC</td>
+<td class="gt_row gt_left" headers="video_id">jbkSRLYSojo</td>
+<td class="gt_row gt_left" headers="artist">Hans Rosling's 200 Countries, 200 Years, 4 Minutes</td>
+<td class="gt_row gt_left" headers="song">The Joy of Stats - BBC</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output-display">
+<div id="pvlfhwuoge" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pvlfhwuoge table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#pvlfhwuoge thead, #pvlfhwuoge tbody, #pvlfhwuoge tfoot, #pvlfhwuoge tr, #pvlfhwuoge td, #pvlfhwuoge th {
+  border-style: none;
+}
+
+#pvlfhwuoge p {
+  margin: 0;
+  padding: 0;
+}
+
+#pvlfhwuoge .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#pvlfhwuoge .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#pvlfhwuoge .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#pvlfhwuoge .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#pvlfhwuoge .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#pvlfhwuoge .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#pvlfhwuoge .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#pvlfhwuoge .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#pvlfhwuoge .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#pvlfhwuoge .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#pvlfhwuoge .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#pvlfhwuoge .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#pvlfhwuoge .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#pvlfhwuoge .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#pvlfhwuoge .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pvlfhwuoge .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#pvlfhwuoge .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#pvlfhwuoge .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#pvlfhwuoge .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pvlfhwuoge .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#pvlfhwuoge .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pvlfhwuoge .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#pvlfhwuoge .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pvlfhwuoge .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pvlfhwuoge .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pvlfhwuoge .gt_left {
+  text-align: left;
+}
+
+#pvlfhwuoge .gt_center {
+  text-align: center;
+}
+
+#pvlfhwuoge .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#pvlfhwuoge .gt_font_normal {
+  font-weight: normal;
+}
+
+#pvlfhwuoge .gt_font_bold {
+  font-weight: bold;
+}
+
+#pvlfhwuoge .gt_font_italic {
+  font-style: italic;
+}
+
+#pvlfhwuoge .gt_super {
+  font-size: 65%;
+}
+
+#pvlfhwuoge .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#pvlfhwuoge .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#pvlfhwuoge .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#pvlfhwuoge .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#pvlfhwuoge .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#pvlfhwuoge .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#pvlfhwuoge .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#pvlfhwuoge .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#pvlfhwuoge div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="title" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">title</th>
+<th id="terms" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">terms</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="title">Searched for hasta la raíz</td>
+<td class="gt_row gt_left" headers="terms">hasta+la+ra%C3%ADz</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="title">Searched for galton board</td>
+<td class="gt_row gt_left" headers="terms">galton+board</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="title">Searched for 3blue1brown central limit theorem</td>
+<td class="gt_row gt_left" headers="terms">3blue1brown+central+limit+theorem</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="title">Searched for hans rosling 200 countries</td>
+<td class="gt_row gt_left" headers="terms">hans+rosling+200+countries</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<!--
+Splitting the Rosling title doesn't work because it splits it as:  
+artist: Hans Rosling's 200 Countries, 200 Years, 4 Minutes  
+song: The Joy of Stats - BBC  
+which doesn't make sense because it isn't an artist-and-song title.
+-->
 </section>
 <section id="c.-clean-code" class="slide level2 scrollable">
 <h2>C. Clean: Code</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="co"># Your code here.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>watches <span class="ot">&lt;-</span> watches <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="" aria-label="2"></a>   <span class="fu">unnest</span>(subtitles, <span class="at">keep_empty =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="" aria-label="3"></a>   <span class="fu">rename</span>(<span class="at">channel =</span> name) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="" aria-label="4"></a>   <span class="fu">mutate</span>(<span class="at">title =</span> <span class="fu">str_remove</span>(title, <span class="st">"^Watched "</span>),</span>
+<span id="cb4-5"><a href="" aria-label="5"></a>            <span class="at">video_id =</span> <span class="fu">str_extract</span>(titleUrl, <span class="st">"(?&lt;=v=)[</span><span class="sc">\\</span><span class="st">w-]+$"</span>),</span>
+<span id="cb4-6"><a href="" aria-label="6"></a>            <span class="at">artist =</span> <span class="fu">str_split_fixed</span>(title, <span class="st">" - "</span>, <span class="dv">2</span>)[, <span class="dv">1</span>],</span>
+<span id="cb4-7"><a href="" aria-label="7"></a>            <span class="at">song =</span> <span class="fu">str_split_fixed</span>(title, <span class="st">" - "</span>, <span class="dv">2</span>)[, <span class="dv">2</span>])</span>
+<span id="cb4-8"><a href="" aria-label="8"></a></span>
+<span id="cb4-9"><a href="" aria-label="9"></a>watches <span class="sc">|&gt;</span></span>
+<span id="cb4-10"><a href="" aria-label="10"></a>   <span class="fu">select</span>(title, channel, video_id, artist, song) <span class="sc">|&gt;</span></span>
+<span id="cb4-11"><a href="" aria-label="11"></a>   <span class="fu">gt</span>()</span>
+<span id="cb4-12"><a href="" aria-label="12"></a></span>
+<span id="cb4-13"><a href="" aria-label="13"></a>searches <span class="ot">&lt;-</span> searches <span class="sc">|&gt;</span></span>
+<span id="cb4-14"><a href="" aria-label="14"></a>   <span class="fu">mutate</span>(<span class="at">terms =</span> <span class="fu">str_extract</span>(titleUrl, <span class="st">"(?&lt;==)</span><span class="sc">\\</span><span class="st">S+$"</span>))</span>
+<span id="cb4-15"><a href="" aria-label="15"></a>searches <span class="sc">|&gt;</span></span>
+<span id="cb4-16"><a href="" aria-label="16"></a>   <span class="fu">select</span>(title, terms) <span class="sc">|&gt;</span></span>
+<span id="cb4-17"><a href="" aria-label="17"></a>   <span class="fu">gt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="d.-check-the-times" class="slide level2">

@@ -34,6 +34,8 @@ library(jsonlite)
 library(readr)
 library(dplyr)
 library(tidyverse)
+library(tidyr)
+library(gt)
 ```
 
 # Part 1: Staff YouTube Data
@@ -78,6 +80,7 @@ head(watches)
 # head(subscriptions)
 ```
 
+<!--
 **One row represents...**
 
 - watches: one recorded video watched
@@ -92,6 +95,7 @@ The subtitles column holds the channel information. Each element holds the chann
 
 
 JSON can hold more complicated structures than CSV. Since watches contains nested lists, JSON can preserve that structure, while CSV would require flattening the data or storing it in a more confusing way.
+-->
 
 ## B. Import: Code {.scrollable}
 
@@ -102,12 +106,34 @@ JSON can hold more complicated structures than CSV. Since watches contains neste
 ```
 
 ## C. Clean
-
 ```{r}
 #| label: p1-c
 #| echo: false
-# Your code here.
+watches <- watches |>
+   unnest(subtitles, keep_empty = TRUE) |>
+   rename(channel = name) |>
+   mutate(title = str_remove(title, "^Watched "),
+            video_id = str_extract(titleUrl, "(?<=v=)[\\w-]+$"),
+            artist = str_split_fixed(title, " - ", 2)[, 1],
+            song = str_split_fixed(title, " - ", 2)[, 2])
+
+watches |>
+   select(title, channel, video_id, artist, song) |>
+   gt()
+
+searches <- searches |>
+   mutate(terms = str_extract(titleUrl, "(?<==)\\S+$"))
+searches |>
+   select(title, terms) |>
+   gt()
+
 ```
+<!--
+Splitting the Rosling title doesn't work because it splits it as:  
+artist: Hans Rosling's 200 Countries, 200 Years, 4 Minutes  
+song: The Joy of Stats - BBC  
+which doesn't make sense because it isn't an artist-and-song title.
+-->
 
 ## C. Clean: Code {.scrollable}
 
