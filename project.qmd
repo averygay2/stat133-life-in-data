@@ -451,9 +451,88 @@ The bar charts before and after cleaning looked the same, which suggests whitesp
 ```{r}
 #| label: p2-d
 #| echo: false
-# Your code here.
+schedule <- tibble(
+   day = c(
+      "Mon", "Mon", "Mon", "Mon",
+      "Tue", "Tue",
+      "Wed", "Wed", "Wed",
+      "Thu", 
+      "Fri", "Fri", "Fri"
+   ),
+   course = c(
+      "stat133", "cogsci131", "eps82", "stat133",
+      "math104", "eps82", 
+      "stat133", "cogsci131", "eps82",
+      "math104",
+      "stat133", "cogsci131", "eps82"
+   ),
+   start = c(
+      8 + 40/60, 10 + 10/60, 12 + 10/60, 14 + 10/60,
+      11 + 10/60, 15 + 10/60,
+      8 + 40/60, 10 + 10/60, 12 + 10/60,
+      11 + 10/60,
+      8 + 40/60, 10 + 10/60, 12 + 10/60
+   ),
+   end = c(
+      9.5, 11, 13, 16,
+      12.5, 16,
+      9.5, 11, 13,
+      12.5,
+      9.5, 11, 13
+   )
+)
+
+events <- events |>
+   mutate(
+      day = as.character(wday(pacific_time, label = TRUE)),
+      clock = hour(pacific_time) + minute(pacific_time) / 60,
+      event_id = row_number()
+   )
+
+events_with_schedule <- left_join(
+   events,
+   schedule,
+   by = join_by(day == day)
+)
+
+
+class_events <- events_with_schedule |>
+   filter(
+      as_date(pacific_time) >= as_date("2026-08-26"),
+      as_date(pacific_time) <= as_date("2026-10-01"),
+      clock >= start,
+      clock <= end
+   )
+
+class_events |> 
+   group_by(course) |>
+   summarize(
+      n_events = n_distinct(event_id),
+      .groups = "drop"
+   ) |>
+   arrange(desc(n_events)) |>
+   gt() |>
+   cols_label(
+      course = "Course",
+      n_events = "Playback Events"
+   )
 ```
 
+<!--
+2. Events has 122,646 rows and events_with_schedule has 264,123 rows. Since I joined the tables by only using day, each Spotify event was matched with every class schedule on that weekday.
+
+Ex: a Monday Spotify event matches all four Monday classes, creating four rows from one original event.
+
+The many-to-many warning is expected because multiple events and multiple classes share the same weekday.
+
+3. I found 75 distinct Spotify playback events during my scheduled class times this semester. Stat 133 had the most with 45 events, followed by EPS 82 with 28. Cog Sci 131 and Math 104 each had 1 event.
+
+4. This is not a fair way to judge whether I was using Spotify in class:
+
+- One reason the join overcounts is that my Stats 133 lab only happens every other week, so the schedule includes some Monday afternoons when I wasn't actually in class.
+- Another reason is that Spotify sometimes plasy music in the background while I'm doing other things. The data records these event's even if I'm not actively listening.
+- It could also undercound because a song might start during class but end after class, so its timestamp wouldn't fall within the scheduled class time.
+-->
 ## D. Was I in Class?: Code {.scrollable}
 
 ```{r}
