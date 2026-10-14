@@ -1,7 +1,10 @@
 ---
-title: Your Life in Data
+title: My Life in Data
 author: Avery Gay
-format: revealjs
+format: 
+   revealjs:
+      theme: solarized
+      transition: fade
 ---
 
 <!--
@@ -45,9 +48,10 @@ library(gt)
 **Watch History: 6 records**
 
 3: *Texas Sun*; 1: Rosling; 1: Natalia Lafourcade; 1: Nina Simone
-
+<!--
 I did not include:
 Rosling video from the first time it was clicked because it never played, ads, the central limit theorem's silent preview.
+-->
 
 **Search History: 4 records**
 
@@ -225,7 +229,7 @@ Watched but never saved: Nina Simone's Sinnerman
 
 The join didn't find the Khruangbin video because the video was listed under the channel Dead Oceans, not Khruangbin. Even though Khruangbin was one of the artists, the channel names don't match.
 
-3Blue1Brown was the only subscribed channel that was never watched. The staff searched for a 3Blue1Brown video, but only saw a silent preview in the search results and never actually opened it.
+Neither subscribed channel had a matching watch-history record. The staff searched for a 3Blue1Brown video, but only saaw a silent preview in the search results and never actually opened it.
 -->
 
 
@@ -329,7 +333,7 @@ The files contain IP addresses, device information, and reasons playback started
 
 Column meanings: 
 
-- ts: timestamp of the playback event
+- ts: timestamp of when the playback event ended, recorded in UTC
 - platform: device or operating system used
 - ms_played: duration played in milliseconds
 - conn_country: country associated with the connection
@@ -360,11 +364,6 @@ events <- events |>
       pacific_time = with_tz(time, "America/Los_Angeles")
    )
 
-difftime(
-   max(events$pacific_time),
-   min(events$pacific_time),
-   units = "days"
-)
 
 events |>
   count(
@@ -374,7 +373,7 @@ events |>
   ggplot(aes(x = hour, y = day, fill = n)) +
   geom_tile() +
   labs(
-   title = "My Spotify Listening Activity",
+   title = "My Spotify Listening Activity from March 2021 to October 2026 (~5.5 years)",
    x = "Hour of Day",
    y = "Day of Week",
    fill = "Events"
@@ -387,7 +386,7 @@ events |>
 
 3. My event log starts March 13, 2021, at 7:43:14 AM PST (2021-03-13 07:43:14 PST) and ends October 1, 2026, at 3:46:42 PM PDT (2026-10-01 15:46:42 PDT). The duration spans approximately 5.5 years (5.554281 exactly).
 
-4. Remark: The heatmap counts playback events, not total listening time. A song played for 5 seconds and one played for 5 minutes each count as one event.
+4. Remark: The heatmap counts playback events by when they ended, not total listening time. A song played for 5 seconds and one played for 5 minutes each count as one event.
 
 Most active hours: Approximately 10AM - 3PM, especially around noon and 1PM.
 
@@ -485,7 +484,9 @@ schedule <- tibble(
 events <- events |>
    mutate(
       day = as.character(wday(pacific_time, label = TRUE)),
-      clock = hour(pacific_time) + minute(pacific_time) / 60,
+      clock = hour(pacific_time) +
+         minute(pacific_time) / 60 +
+         second(pacific_time) / 3600,
       event_id = row_number()
    )
 
@@ -501,7 +502,7 @@ class_events <- events_with_schedule |>
       as_date(pacific_time) >= as_date("2026-08-26"),
       as_date(pacific_time) <= as_date("2026-10-01"),
       clock >= start,
-      clock <= end
+      clock < end
    )
 
 class_events |> 
@@ -525,13 +526,13 @@ Ex: a Monday Spotify event matches all four Monday classes, creating four rows f
 
 The many-to-many warning is expected because multiple events and multiple classes share the same weekday.
 
-3. I found 75 distinct Spotify playback events during my scheduled class times this semester. Stat 133 had the most with 45 events, followed by EPS 82 with 28. Cog Sci 131 and Math 104 each had 1 event.
+3. I found 75 distinct Spotify playback events that ended during my scheduled class times this semester. Stat 133 had the most with 45 events, followed by EPS 82 with 28. Cog Sci 131 and Math 104 each had 1 event.
 
 4. This is not a fair way to judge whether I was using Spotify in class:
 
 - One reason the join overcounts is that my Stats 133 lab only happens every other week, so the schedule includes some Monday afternoons when I wasn't actually in class.
 - Another reason is that Spotify sometimes plasy music in the background while I'm doing other things. The data records these event's even if I'm not actively listening.
-- It could also undercound because a song might start during class but end after class, so its timestamp wouldn't fall within the scheduled class time.
+- It could also undercount because a song might start during class but end after class, so its timestamp wouldn't fall within the scheduled class time. Conversely, a song might start before class and end during class, causing it to be counted even though only part of the playback occurred during class (so if the class started late and the song played until the later start-time).
 -->
 ## D. Was I in Class?: Code {.scrollable}
 
@@ -597,4 +598,14 @@ One limitation is that I'm only looking at my top 10 artists, so these results d
 
 ## F. What Do They Know?
 
-[Your answer here.]
+What Spotify could potentially learn:
+
+- ts: my daily routines, sleep schedule
+- conn_country: which countries I've visited
+- ip_addr: approximate locations and recurring locations
+- platform: which devices I use
+- my music preferences
+
+I was surprised that they kept a record not only when I skipped a song, but why the song started playing or ended.
+
+I would want Spotify to delete my historical IP addresses because they could reveal where I live and the places I regularly visit.
