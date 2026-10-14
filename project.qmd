@@ -546,8 +546,46 @@ The many-to-many warning is expected because multiple events and multiple classe
 ```{r}
 #| label: p2-e
 #| echo: false
-# Your code here.
+
+
+top_10_artists <- events|>
+   filter(!is.na(artist)) |>
+   mutate(artist = str_trim(artist)) |>
+   count(artist, sort = TRUE) |>
+   slice_head(n = 10) |>
+   pull(artist)
+
+events |>
+   filter(!is.na(artist),
+         str_trim(artist) %in% top_10_artists) |>
+   group_by(artist) |>
+   summarize(
+      skip_rates = mean(skipped, na.rm = TRUE) * 100
+   ) |>
+   ggplot(aes(
+      x = reorder(artist, skip_rates),
+      y = skip_rates,
+   )) +
+   geom_col() +
+   coord_flip() +
+   labs(
+      title = "How Often I Skip My Top 10 Artists",
+      x = "Artist",
+      y = "Skip Rates (%)"
+   ) +
+   theme_minimal()
+
 ```
+
+
+Which of my 10 most-played artists on Spotify do I skip most often?
+<!--
+I found that I skip certain artists more often than others. Taylor Swift, my most-played artist, also has the highest skip rate at about 51%. Hozier has the second highest at around 47%, while Kanye West has the lowest at around 16%.
+
+The Taylor Swift one didn't surprise me because I will shuffle all of Taylor Swifts releases and skip until I find a specific song. 
+
+One limitation is that I'm only looking at my top 10 artists, so these results don't represent all of my listening habits.
+-->
 
 ## E. Your Question: Code {.scrollable}
 
