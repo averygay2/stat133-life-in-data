@@ -360,17 +360,32 @@ events <- events |>
       pacific_time = with_tz(time, "America/Los_Angeles")
    )
 
+difftime(
+   max(events$pacific_time),
+   min(events$pacific_time),
+   units = "days"
+)
+
 events |>
   count(
       day = wday(pacific_time, label = TRUE), 
       hour = hour(pacific_time)
    ) |>
   ggplot(aes(x = hour, y = day, fill = n)) +
-  geom_tile()
+  geom_tile() +
+  labs(
+   title = "My Spotify Listening Activity",
+   x = "Hour of Day",
+   y = "Day of Week",
+   fill = "Events"
+  ) +
+   theme_minimal()
 ```
 
 <!--
-3. My event log starts March 13, 2021, at 7:43:14 AM PST (2021-03-13 07:43:14 PST) and ends October 1, 2026, at 3:46:42 PM PDT (2026-10-01 15:46:42 PDT). The duration is about 5 and a half years.
+2. On September 27, 2026, I remember being on aux on the way to Portola music festival and playing a random playlist. I found eight consecutive songs in my Spotify listening history that matched eight consecutive songs from the playlist I was playing. One was "Cliché - Soulwax Remix" by Charlotte Adigéry, recorded at 2:40:59 PM PDT. Spotify originally recorded the timestamp in UTC. I used ymd_hms() to parse the timestamp and with_tz() to convert it to PDT. I chose with_tz() instead of force_tz() because the original timestamp represents the correct moment, and I only needed to display it in my local time zone.
+
+3. My event log starts March 13, 2021, at 7:43:14 AM PST (2021-03-13 07:43:14 PST) and ends October 1, 2026, at 3:46:42 PM PDT (2026-10-01 15:46:42 PDT). The duration spans approximately 5.5 years (5.554281 exactly).
 
 4. Remark: The heatmap counts playback events, not total listening time. A song played for 5 seconds and one played for 5 minutes each count as one event.
 
@@ -380,7 +395,7 @@ Most active days: Monday and Thursday appear to have particularly high activity 
 
 Least active hours: Midnight-3AM, which makes sense if I'm usually sleeping.
 
-Overall pattern: My listening activity is concentrated during the daytime, with relatively little activity overnight. Also, since I've lived in two different timezones in the past 5 years, the 12-3am window reflects how in the East Coast, I get up 3 hours earlier (so 3am becomes 6am) and it makes sense that my activity would pick up on early activity (like between 3am to 6am when it feels like I should still be sleeping).
+Overall pattern: My listening activity is concentrated during the daytime, with relatively little activity overnight. Also, since I've lived both Pacific and Eastern Time over the past five years, the heatmap might no perfectly reflect my daily routine. For example, when I listened to music at 6am on the East Coast, that activity would appear at 3am Pacific Time. This could explain why there is some activity during hours when I would normally be sleeping.
 -->
 
 ## B. When Did It Happen?: Code {.scrollable}
@@ -396,8 +411,32 @@ Overall pattern: My listening activity is concentrated during the daytime, with 
 ```{r}
 #| label: p2-c
 #| echo: false
-# Your code here.
+events <- events|>
+   mutate(artist = master_metadata_album_artist_name)
+
+events |>
+  filter(!is.na(artist)) |>
+  mutate(artist = str_trim(artist)) |>
+  count(artist, sort = TRUE) |>
+  slice_head(n = 10) |>
+  ggplot(aes(x = reorder(artist, n), y = n)) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "My Top 10 Artists by Playback Events",
+    x = "Artist",
+    y = "Number of Playback Events"
+  ) +
+  theme_minimal()
 ```
+
+<!--
+I chose to look at my top 10 most listened to artists over the entire duration of my Spotify data. I checked for inconsistent capitalization and extra spaces but didn't find any duplicate artist names caused by these issues. However, 526 events had missing artist names.
+
+I used str_trim() to remove any extra whitespace at the beginning or end of the artist names and excluded missing values from my analysis. I then counted the playback events for each artist and created a bar chart showing the top 10.
+
+The bar charts before and after cleaning looked the same, which suggests whitespace and missing values didn't affect my top 10 rankings.
+-->
 
 ## C. What Did You Do?: Code {.scrollable}
 
